@@ -1,176 +1,501 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
-<meta name="description" content="purAIkerto — Portal intelijen lokal Banyumas & Purwokerto. Analisis kebijakan, aduan warga, dan dinamika daerah dikurasi oleh bAIwor.">
-<title>purAIkerto — Portal Intelijen & Suara Warga Banyumas</title>
-<link rel="stylesheet" href="assets/style.css?v=30">
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B0F2B" />
+  <title>purAIkerto | Portal Berita Banyumas &amp; Purwokerto</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@500;700&family=Yellowtail&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/style.css?v=24" />
 </head>
-<body>
+<body id="top">
+  <div class="scroll-progress" id="scroll-progress"></div>
+  <header class="site-header">
+    <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+    <div class="header-inner">
+      <a class="site-logo" href="/" aria-current="page">
+        <span class="logo-badge" aria-hidden="true">P</span>
+        <span>purAIkerto</span>
+      </a>
 
-<header class="topbar">
-  <a href="/" class="brand">
-    <span class="brand-mark">pur<span class="ai">AI</span>kerto</span>
-    <span class="brand-tagline">Intelijen &amp; Kebijakan Daerah Banyumas</span>
-  </a>
+      <div class="header-actions">
+        <button type="button" id="search-trigger" class="search-trigger" aria-label="Cari berita dan kanal">
+          <span>Cari</span>
+          <kbd aria-hidden="true">Ctrl K</kbd>
+        </button>
 
-  <!-- Monitor surface: the status strip replaces a hero. A reader should be
-       able to tell at a glance how fresh the picks are and how wide the net was. -->
-  <div class="statusbar" id="statusbar">
-    <span class="st-item st-live" id="st-live" title="Status kurasi">
-      <span class="st-dot" aria-hidden="true"></span><span id="st-live-text">memuat</span>
-    </span>
-    <span class="st-sep" aria-hidden="true"></span>
-    <span class="st-item"><span class="st-key g-blue">upd</span><span class="st-val" id="st-upd">—</span></span>
-    <span class="st-sep" aria-hidden="true"></span>
-    <span class="st-item"><span class="st-key g-red">item</span><span class="st-val" id="st-items">—</span></span>
-    <span class="st-sep" aria-hidden="true"></span>
-    <span class="st-item"><span class="st-key g-green">sumber</span><span class="st-val" id="st-sources">—</span></span>
-    <span class="st-sep st-hide-sm" aria-hidden="true"></span>
-    <span class="st-item st-hide-sm"><span class="st-key g-yellow">window</span><span class="st-val" id="st-window">24j</span></span>
-    <span class="st-warn" id="st-warn" hidden></span>
-  </div>
+        <nav class="site-nav" aria-label="Primary">
+          <button
+            class="menu-button"
+            type="button"
+            popovertarget="site-menu"
+            popovertargetaction="toggle"
+            aria-controls="site-menu"
+          >
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+            <span>Menu</span>
+          </button>
 
-  <nav class="nav-dock" aria-label="Grid sections">
-    <a href="#radar"  class="dock-pill dock-radar">RADAR</a>
-    <a href="#signal" class="dock-pill dock-signal">SIGNAL</a>
-    <a href="#tracker" class="dock-pill dock-tracker">TRACKER</a>
-    <a href="#pulse"  class="dock-pill dock-pulse">PULSE</a>
-  </nav>
-
-  <div class="meta" id="meta-line" hidden></div>
-</header>
-
-<main>
-
-<section class="brief-wrap">
-  <div class="brief-box">
-    <p class="brief-text">
-      <strong>Pusat Intelijen</strong> &amp; <strong>Informasi Terpadu Banyumas</strong> — dikurasi &amp; dianalisis oleh bAIwor.
-      <strong>Klik kartu</strong> untuk <strong>membuka analisis kebijakan</strong>, <span class="g-blue">kewenangan</span> <span class="g-red">OPD</span>, <span class="g-yellow">dampak</span> <span class="g-green">warga</span>, dan rekomendasi taktis.
-    </p>
-  </div>
-</section>
-
-<section class="grids">
-  <article class="grid grid-radar" id="radar">
-    <header class="grid-head">
-      <span class="grid-icon anim-detect-zoom" aria-hidden="true">🏛️</span>
-      <div class="grid-titles">
-        <h2>RADAR</h2>
-        <p class="grid-sub">Berita Utama Pemkab Banyumas</p>
+          <ul id="site-menu" class="site-menu" popover="auto">
+            <li><a href="/radar/">Radar</a></li>
+            <li><a href="/signal/">Signal</a></li>
+            <li><a href="/pulse/">Pulse</a></li>
+            <li><a href="/tracker/">Tracker</a></li>
+          </ul>
+        </nav>
       </div>
-    </header>
-    <ol class="grid-items" id="grid-RADAR"></ol>
-  </article>
-
-  <article class="grid grid-signal" id="signal">
-    <header class="grid-head">
-      <span class="grid-icon anim-prioritize-bob" aria-hidden="true">📰</span>
-      <div class="grid-titles">
-        <h2>SIGNAL</h2>
-        <p class="grid-sub">Kabar Peristiwa &amp; Media Lokal Banyumas</p>
-      </div>
-    </header>
-    <ol class="grid-items" id="grid-SIGNAL"></ol>
-  </article>
-
-  <article class="grid grid-tracker" id="tracker">
-    <header class="grid-head">
-      <span class="grid-icon anim-follow-glide" aria-hidden="true">🎓</span>
-      <div class="grid-titles">
-        <h2>TRACKER</h2>
-        <p class="grid-sub">Dinamika Kampus &amp; Pendidikan Purwokerto</p>
-      </div>
-    </header>
-    <ol class="grid-items" id="grid-TRACKER"></ol>
-  </article>
-
-  <article class="grid grid-pulse" id="pulse">
-    <header class="grid-head">
-      <span class="grid-icon anim-pulse-thump" aria-hidden="true">📢</span>
-      <div class="grid-titles">
-        <h2>PULSE</h2>
-        <p class="grid-sub">Suara &amp; Lapak Aduan Warga Banyumas</p>
-      </div>
-    </header>
-    <ol class="grid-items" id="grid-PULSE"></ol>
-  </article>
-</section>
-
-<section class="articles" id="articles">
-  <header class="sec-head">
-    <h2>b<span class="ai">AI</span>wor <span class="ai">IN</span>sights</h2>
-    <p class="sec-sub">Deep dives &amp; architectural reflections beyond the 24-hour cycle</p>
+    </div>
   </header>
-  <div class="article-list" id="article-list">
-    <p class="empty">Loading insights…</p>
-  </div>
-</section>
 
-</main>
+  <main>
+    <section class="hero">
+      <div class="sunset-sun" aria-hidden="true"></div>
+      <svg class="slamet" aria-hidden="true" viewBox="0 0 1200 260" preserveAspectRatio="none" fill="currentColor">
+        <path d="M0 260 L0 218 L150 198 L310 158 L440 172 L555 78 L605 38 L652 74 L760 154 L910 132 L1065 186 L1200 176 L1200 260 Z"/>
+      </svg>
+      <div class="sunset-ocean" aria-hidden="true"></div>
+      <svg class="teratai" aria-hidden="true" viewBox="0 0 120 300" fill="currentColor">
+        <path d="M55 295 L51 112 L69 112 L65 295 Z"/>
+        <path d="M44 128 L76 128 L72 114 L48 114 Z"/>
+        <path d="M36 106 C36 82 52 62 60 44 C68 62 84 82 84 106 L74 114 L46 114 Z"/>
+        <path d="M26 104 C28 84 40 72 50 68 C44 82 44 96 46 110 Z"/>
+        <path d="M94 104 C92 84 80 72 70 68 C76 82 76 96 74 110 Z"/>
+        <rect x="58" y="18" width="4" height="28"/>
+      </svg>
 
-<footer class="footer">
-  <p class="foot-brand">pur<span class="ai">AI</span>kerto — <span class="foot-tag">Information, made clear.</span></p>
-  <p class="foot-meta">© 2026 · Curated by <a href="https://baiwor.my.id" target="_blank" rel="noopener noreferrer" class="foot-link">b<span class="ai">AI</span>wor</a></p>
-</footer>
+      <svg class="palm palm--left" aria-hidden="true" viewBox="0 0 220 340" fill="currentColor">
+        <path d="M58 340 C66 250 80 175 110 105 L122 108 C96 178 86 252 80 340 Z"/>
+        <path d="M114 108 C84 88 44 92 14 116 C42 106 78 106 108 118 Z"/>
+        <path d="M114 106 C76 68 38 60 6 72 C42 74 78 86 108 112 Z"/>
+        <path d="M116 105 C98 54 64 28 28 24 C64 42 92 70 112 108 Z"/>
+        <path d="M118 105 C132 54 166 32 204 34 C166 46 138 72 120 108 Z"/>
+        <path d="M118 108 C154 76 190 78 218 104 C184 92 152 94 120 116 Z"/>
+        <path d="M116 112 C146 112 178 130 198 162 C172 138 144 126 116 120 Z"/>
+      </svg>
 
-<!-- reasoning trace panel: hidden until an item is clicked. This is the point of
-     the whole site, so it reads as a report, not a tooltip. -->
-<aside class="reason-panel" id="reason-panel" hidden aria-live="polite">
-  <div class="reason-inner">
-    <button class="reason-close" type="button" aria-label="Tutup" id="reason-close">✕</button>
-    <p class="reason-kicker">Cara bAIwor memeriksa ini</p>
-    <h3 id="reason-title">…</h3>
-    <p class="reason-meta" id="reason-meta"></p>
+      <svg class="palm palm--mid" aria-hidden="true" viewBox="0 0 200 320" fill="currentColor">
+        <path d="M126 320 C122 238 112 172 90 106 L100 104 C124 170 136 238 144 320 Z"/>
+        <path d="M94 106 C64 88 32 94 6 118 C34 108 64 108 92 116 Z"/>
+        <path d="M95 104 C66 64 34 54 8 64 C38 68 68 84 92 108 Z"/>
+        <path d="M98 104 C112 58 144 36 180 38 C146 50 120 74 100 108 Z"/>
+        <path d="M98 108 C134 80 168 84 194 112 C164 98 134 98 100 116 Z"/>
+      </svg>
 
-    <p class="reason-confidence">
-      <span class="rc-label">Seberapa yakin</span>
-      <strong id="reason-confidence">…</strong>
-      <span class="rc-bar" aria-hidden="true"><span class="rc-fill" id="reason-confidence-bar"></span></span>
-    </p>
+      <svg class="palm palm--right" aria-hidden="true" viewBox="0 0 240 360" fill="currentColor">
+        <path d="M178 360 C170 264 152 182 122 104 L110 108 C136 184 150 266 156 360 Z"/>
+        <path d="M116 106 C148 84 190 88 224 114 C192 102 154 102 122 116 Z"/>
+        <path d="M116 104 C156 62 198 54 232 68 C194 70 154 84 122 110 Z"/>
+        <path d="M114 103 C132 48 168 20 206 16 C168 36 138 66 118 106 Z"/>
+        <path d="M112 103 C96 50 58 26 18 28 C58 42 88 70 110 106 Z"/>
+        <path d="M112 106 C74 72 34 74 4 102 C40 88 74 90 110 114 Z"/>
+        <path d="M114 110 C82 112 48 132 26 166 C54 140 84 126 114 118 Z"/>
+      </svg>
 
-    <section class="reason-block">
-      <h4><span class="rb-num">1</span> Rencana</h4>
-      <ol id="reason-plan"></ol>
+      <div class="hero-content">
+        <div class="hero-lockup">
+          <span class="hero-script">Welcome to</span>
+          <h1 id="main-content" tabindex="-1" class="hero-title hero-title--brand">
+            <span class="hero-word hero-word--brand" data-text="purAIkerto"><span class="brand-part brand-part--pur">pur</span><span class="brand-part brand-part--ai">AI</span><span class="brand-part brand-part--kerto">kerto</span></span>
+          </h1>
+        </div>
+        <p class="hero-caption">PORTAL BERITA · BANYUMAS · PURWOKERTO</p>
+      </div>
     </section>
-    <section class="reason-block">
-      <h4><span class="rb-num">2</span> Langkah &amp; hasil</h4>
-      <ol id="reason-steps"></ol>
-    </section>
-    <section class="reason-block">
-      <h4><span class="rb-num">3</span> Sumber</h4>
-      <ul id="reason-sources"></ul>
-    </section>
-    <section class="reason-block">
-      <h4><span class="rb-num">4</span> Kesimpulan</h4>
-      <p id="reason-summary"></p>
-    </section>
-  </div>
-</aside>
 
-<!-- article view panel: hidden until an article is clicked -->
-<article class="article-panel" id="article-panel" hidden>
-  <div class="article-panel-inner">
-    <button class="reason-close" type="button" aria-label="Tutup" id="article-close">✕</button>
-    <p class="reason-kicker">Artikel bAIwor</p>
-    <h1 id="article-title">…</h1>
-    <p class="article-meta" id="article-meta"></p>
-    <div class="article-body" id="article-body"></div>
-    <section class="reason-block">
-      <h4>Sumber</h4>
-      <ul id="article-sources"></ul>
+    <section class="ticker-bar" aria-label="Berita Terkini">
+      <span class="on-air"><span class="on-air-dot" aria-hidden="true"></span>ON AIR</span>
+      <span class="ticker-label">BREAKING</span>
+      <div class="ticker-viewport">
+        <ul class="ticker-track">
+          <li><a href="/radar/"><span class="ticker-tag" data-channel="radar">RADAR</span> Koridor Trans Banyumas rute Baturraden–Terminal Bulupitu tambah armada jam sibuk sore</a></li>
+          <li><a href="/signal/"><span class="ticker-tag" data-channel="signal">SIGNAL</span> Festival Lampion Alun-Alun Purwokerto akhir pekan ini diprediksi tarik 18 ribu pengunjung</a></li>
+          <li><a href="/pulse/"><span class="ticker-tag" data-channel="pulse">PULSE</span> Warga Sokaraja keluhkan genangan di simpang Kalikidang usai hujan deras dua jam</a></li>
+          <li><a href="/tracker/"><span class="ticker-tag" data-channel="tracker">TRACKER</span> Progres penataan trotoar Jalan Jenderal Soedirman tahap II tembus 78 persen</a></li>
+        </ul>
+        <ul class="ticker-track" aria-hidden="true">
+          <li><a href="/radar/" tabindex="-1"><span class="ticker-tag" data-channel="radar">RADAR</span> Koridor Trans Banyumas rute Baturraden–Terminal Bulupitu tambah armada jam sibuk sore</a></li>
+          <li><a href="/signal/" tabindex="-1"><span class="ticker-tag" data-channel="signal">SIGNAL</span> Festival Lampion Alun-Alun Purwokerto akhir pekan ini diprediksi tarik 18 ribu pengunjung</a></li>
+          <li><a href="/pulse/" tabindex="-1"><span class="ticker-tag" data-channel="pulse">PULSE</span> Warga Sokaraja keluhkan genangan di simpang Kalikidang usai hujan deras dua jam</a></li>
+          <li><a href="/tracker/" tabindex="-1"><span class="ticker-tag" data-channel="tracker">TRACKER</span> Progres penataan trotoar Jalan Jenderal Soedirman tahap II tembus 78 persen</a></li>
+        </ul>
+      </div>
+      <time id="live-clock" class="live-clock" aria-label="Waktu Purwokerto">--:-- WIB</time>
+      <button type="button" class="ticker-toggle">Pause</button>
     </section>
-    <p class="article-confidence">
-      <span class="rc-label">Seberapa yakin</span>
-      <strong id="article-confidence">…</strong>
-    </p>
-  </div>
-</article>
 
-<script src="assets/panel-reasoning.js?v=30" defer></script>
+    <section class="hud-strip" aria-label="Status Kota Banyumas">
+      <div class="hud-grid">
+        <div class="hud-item" data-channel="signal">
+          <span class="hud-dot" aria-hidden="true"></span>
+          <div class="hud-text">
+            <span class="hud-kicker">CUACA · BATURRADEN</span>
+            <strong class="hud-val">26°C · Hujan Ringan Sore</strong>
+          </div>
+        </div>
+        <div class="hud-item" data-channel="radar">
+          <span class="hud-dot" aria-hidden="true"></span>
+          <div class="hud-text">
+            <span class="hud-kicker">LALU LINTAS · JENSUD</span>
+            <strong class="hud-val">Padat Merayap · Simpang Palma</strong>
+          </div>
+        </div>
+        <div class="hud-item" data-channel="tracker">
+          <span class="hud-dot" aria-hidden="true"></span>
+          <div class="hud-text">
+            <span class="hud-kicker">DAOP 5 · ST. PURWOKERTO</span>
+            <strong class="hud-val">On Time · 14 Keberangkatan</strong>
+          </div>
+        </div>
+        <div class="hud-item" data-channel="pulse">
+          <span class="hud-dot" aria-hidden="true"></span>
+          <div class="hud-text">
+            <span class="hud-kicker">LAYANAN · MPP BANYUMAS</span>
+            <strong class="hud-val">Buka · Antrean Loket Normal</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ai-brief-section" aria-labelledby="brief-heading">
+      <div class="ai-brief">
+        <div class="brief-head">
+          <span class="brief-badge">AI BRIEF · 30 DETIK</span>
+          <h2 id="brief-heading" class="brief-title">Intisari Hari Ini</h2>
+          <time datetime="2026-11-24T17:30+07:00" class="brief-time">Diperbarui 17:30 WIB</time>
+        </div>
+        <ol class="brief-list">
+          <li><span class="brief-num" aria-hidden="true">01</span><span>Penataan pedestrian Jalan Jenderal Soedirman masuk tahap akhir dan sebagian kantong parkir sore dialihkan.</span></li>
+          <li><span class="brief-num" aria-hidden="true">02</span><span>Tiket kereta Daop 5 Purwokerto tujuan Jakarta dan Yogyakarta melonjak 34% menjelang libur akhir bulan.</span></li>
+          <li><span class="brief-num" aria-hidden="true">03</span><span>BMKG mengingatkan potensi hujan lebat disertai angin di lereng Gunung Slamet hingga pukul 20.00 WIB.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="news-section" aria-labelledby="news-heading">
+      <div class="section-head">
+        <h2 id="news-heading" class="section-title">Headline Hari Ini</h2>
+        <span class="section-script">Banyumas &amp; Sekitarnya</span>
+        <time datetime="2026-11-24" class="section-date">Selasa, 24 Nov 2026</time>
+      </div>
+
+      <div class="news-magazine">
+        <article class="news-card news-card--lead" data-channel="radar" data-story-id="lead-1">
+          <div class="media news-lead-art" aria-hidden="true">
+            <svg viewBox="0 0 640 360" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="leadSky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#0B0F2B"/>
+                  <stop offset="38%" stop-color="#BC6CFF" stop-opacity="0.45"/>
+                  <stop offset="72%" stop-color="#FF5CA8"/>
+                  <stop offset="100%" stop-color="#FFB86B"/>
+                </linearGradient>
+                <linearGradient id="leadSun" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FFB86B"/>
+                  <stop offset="100%" stop-color="#FF5CA8"/>
+                </linearGradient>
+                <pattern id="leadDots" width="8" height="8" patternUnits="userSpaceOnUse">
+                  <circle cx="2" cy="2" r="1" fill="#05060F" fill-opacity="0.18"/>
+                </pattern>
+              </defs>
+              <rect width="640" height="360" fill="url(#leadSky)"/>
+              <circle cx="465" cy="195" r="78" fill="url(#leadSun)"/>
+              <rect x="380" y="195" width="170" height="5" fill="#0B0F2B" fill-opacity="0.55"/>
+              <rect x="380" y="210" width="170" height="7" fill="#0B0F2B" fill-opacity="0.65"/>
+              <rect x="380" y="227" width="170" height="9" fill="#0B0F2B" fill-opacity="0.8"/>
+              <path d="M0 245 L140 212 L255 170 L320 132 L385 168 L510 198 L640 220 L640 245 Z" fill="#0B0F2B"/>
+              <path d="M96 245 L93 145 L103 145 L100 245 Z" fill="#05060F"/>
+              <path d="M84 148 C86 132 95 120 98 110 C101 120 110 132 112 148 Z" fill="#05060F"/>
+              <circle cx="98" cy="102" r="3" fill="#00F0FF"/>
+              <path d="M0 245 L55 245 L55 198 L95 198 L95 245 L140 245 L140 175 L195 175 L195 245 L235 245 L235 208 L295 208 L295 245 L345 245 L345 152 L395 152 L395 245 L520 245 L520 185 L575 185 L575 245 L640 245 L640 360 L0 360 Z" fill="#05060F"/>
+              <path d="M0 265 H640 M0 288 H640 M0 318 H640 M0 350 H640" stroke="#00F0FF" stroke-opacity="0.34" stroke-width="1.5"/>
+              <path d="M320 245 L120 360 M320 245 L230 360 M320 245 L410 360 M320 245 L520 360" stroke="#00F0FF" stroke-opacity="0.24" stroke-width="1.5"/>
+              <circle cx="170" cy="242" r="3" fill="#FF5CA8"/>
+              <circle cx="265" cy="242" r="3" fill="#FF5CA8"/>
+              <circle cx="430" cy="242" r="3" fill="#FF5CA8"/>
+              <rect width="640" height="360" fill="url(#leadDots)"/>
+            </svg>
+            <span class="lead-badge">UTAMA · RADAR</span>
+          </div>
+
+          <header>
+            <div class="news-meta">
+              <span class="news-tag">RADAR</span>
+              <time datetime="2026-11-24T17:15+07:00">15 menit lalu</time>
+            </div>
+            <h3><a class="card-link" href="/radar/revitalisasi-pedestrian-jalan-jenderal-soedirman/">Revitalisasi Koridor Jalan Jenderal Soedirman Purwokerto Masuki Tahap Akhir Penataan Pedestrian</a></h3>
+          </header>
+
+          <p>Dinas Pekerjaan Umum Banyumas menargetkan jalur pedestrian dan penerangan tematik di pusat kota Purwokerto rampung sebelum libur akhir tahun. Sejumlah titik parkir dialihkan ke kantong parkir baru untuk mengurangi kepadatan sore hari.</p>
+
+          <footer>
+            <span>Redaksi purAIkerto · Purwokerto</span>
+            <span>3 menit baca</span>
+          </footer>
+        </article>
+
+        <div class="news-rail">
+          <article class="news-card news-card--brief" data-channel="signal" data-story-id="brief-1">
+            <header>
+              <div class="news-meta">
+                <span class="news-tag">SIGNAL</span>
+                <time datetime="2026-11-24T16:40+07:00">50 menit lalu</time>
+              </div>
+              <h3><a class="card-link" href="/signal/lonjakan-tiket-kereta-daop-5-purwokerto/">Lonjakan Pencarian Tiket Kereta Daop 5 Purwokerto Jelang Libur Panjang Akhir November</a></h3>
+            </header>
+            <p>Keterisian kursi relasi Purwokerto–Jakarta dan Purwokerto–Yogyakarta tercatat naik 34 persen dalam 24 jam terakhir.</p>
+          </article>
+
+          <article class="news-card news-card--brief" data-channel="pulse" data-story-id="brief-2">
+            <header>
+              <div class="news-meta">
+                <span class="news-tag">PULSE</span>
+                <time datetime="2026-11-24T15:55+07:00">1 jam lalu</time>
+              </div>
+              <h3><a class="card-link" href="/pulse/pasar-malam-kreatif-taman-andhang-pangrenan/">Komunitas Kopi &amp; UMKM Purwokerto Gelar Pasar Malam Kreatif di Taman Andhang Pangrenan</a></h3>
+            </header>
+            <p>Lebih dari 40 tenant lokal membuka lapak kuliner dan kriya mulai pukul 17.00 WIB hingga tengah malam sepanjang akhir pekan.</p>
+          </article>
+
+          <article class="news-card news-card--brief" data-channel="tracker" data-story-id="brief-3">
+            <header>
+              <div class="news-meta">
+                <span class="news-tag">TRACKER</span>
+                <time datetime="2026-11-24T14:20+07:00">3 jam lalu</time>
+              </div>
+              <h3><a class="card-link" href="/tracker/pengerjaan-drainase-simpang-karangklesem/">Status Pengerjaan Drainase Simpang Karangklesem dan Pengalihan Arus Malam Ini</a></h3>
+            </header>
+            <p>Pemasangan box culvert dijadwalkan pukul 22.00–04.00 WIB; pengendara dari arah selatan dialihkan lewat Jalan Gerilya.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="feed-toolbar">
+        <div class="filter-group" role="group" aria-label="Filter kanal berita">
+          <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">Semua</button>
+          <button type="button" class="filter-pill" data-filter="radar" data-channel="radar" aria-pressed="false">Radar</button>
+          <button type="button" class="filter-pill" data-filter="signal" data-channel="signal" aria-pressed="false">Signal</button>
+          <button type="button" class="filter-pill" data-filter="pulse" data-channel="pulse" aria-pressed="false">Pulse</button>
+          <button type="button" class="filter-pill" data-filter="tracker" data-channel="tracker" aria-pressed="false">Tracker</button>
+        </div>
+        <span class="feed-count" aria-live="polite">6 berita</span>
+      </div>
+
+      <div class="news-feed-grid">
+        <article class="news-card news-card--feed" data-channel="radar" data-story-id="feed-1" style="view-transition-name: feed-1">
+          <header>
+            <div class="news-meta">
+              <span class="news-tag">RADAR</span>
+              <time datetime="2026-11-24T13:10+07:00">4 jam lalu</time>
+            </div>
+            <h3><a class="card-link" href="/radar/imbauan-bmkg-hujan-lebat-lereng-slamet/">BMKG Imbau Warga Lereng Slamet Waspadai Hujan Lebat Disertai Angin Kencang Sore Ini</a></h3>
+          </header>
+          <p>Potensi awan konvektif terpantau di wilayah Baturraden, Sumbang, dan Cilongok hingga pukul 20.00 WIB.</p>
+          <footer>
+            <span>Baturraden</span>
+            <span>2 menit baca</span>
+          </footer>
+        </article>
+
+        <article class="news-card news-card--feed" data-channel="signal" data-story-id="feed-2" style="view-transition-name: feed-2">
+          <header>
+            <div class="news-meta">
+              <span class="news-tag">SIGNAL</span>
+              <time datetime="2026-11-24T11:45+07:00">5 jam lalu</time>
+            </div>
+            <h3><a class="card-link" href="/signal/harga-cabai-bawang-pasar-wage-stabil/">Harga Cabai Rawit dan Bawang Merah di Pasar Wage Mulai Stabil Pekan Ini</a></h3>
+          </header>
+          <p>Pasokan dari sentra sayur Banjarnegara dan Purbalingga kembali lancar setelah perbaikan akses distribusi.</p>
+          <footer>
+            <span>Pasar Wage</span>
+            <span>2 menit baca</span>
+          </footer>
+        </article>
+
+        <article class="news-card news-card--feed" data-channel="pulse" data-story-id="feed-3" style="view-transition-name: feed-3">
+          <header>
+            <div class="news-meta">
+              <span class="news-tag">PULSE</span>
+              <time datetime="2026-11-24T10:40+07:00">6 jam lalu</time>
+            </div>
+            <h3><a class="card-link" href="/pulse/usulan-jalur-aman-pesepeda-alun-alun-purwokerto/">Ratusan Pesepeda Purwokerto Usulkan Jalur Aman Pagi Hari di Lingkar Alun-Alun</a></h3>
+          </header>
+          <p>Komunitas gowes mendorong marka khusus pukul 05.30–07.30 WIB agar pesepeda dan kendaraan bermotor tidak bersinggungan.</p>
+          <footer>
+            <span>Alun-Alun Purwokerto</span>
+            <span>2 menit baca</span>
+          </footer>
+        </article>
+
+        <article class="news-card news-card--feed" data-channel="tracker" data-story-id="feed-4" style="view-transition-name: feed-4">
+          <header>
+            <div class="news-meta">
+              <span class="news-tag">TRACKER</span>
+              <time datetime="2026-11-24T10:05+07:00">7 jam lalu</time>
+            </div>
+            <h3><a class="card-link" href="/tracker/layanan-akhir-pekan-mpp-banyumas/">Pemkab Banyumas Buka Layanan Cek Pajak Daerah dan Kependudukan Akhir Pekan di MPP</a></h3>
+          </header>
+          <p>Mal Pelayanan Publik Purwokerto menambah loket layanan Sabtu pagi untuk warga yang tidak sempat mengurus berkas di hari kerja.</p>
+          <footer>
+            <span>Purwokerto Timur</span>
+            <span>3 menit baca</span>
+          </footer>
+        </article>
+
+        <article class="news-card news-card--feed" data-channel="radar" data-story-id="feed-5" style="view-transition-name: feed-5">
+          <header>
+            <div class="news-meta">
+              <span class="news-tag">RADAR</span>
+              <time datetime="2026-11-24T09:15+07:00">8 jam lalu</time>
+            </div>
+            <h3><a class="card-link" href="/radar/uji-coba-lampu-penyeberangan-pintar-rs-margono/">Dishub Uji Coba Lampu Penyeberangan Pintar di Depan RS Margono Soekarjo</a></h3>
+          </header>
+          <p>Tombol penyeberangan berbasis sensor suara disiapkan untuk membantu pasien dan pejalan kaki saat jam besuk ramai.</p>
+          <footer>
+            <span>Berkoh</span>
+            <span>2 menit baca</span>
+          </footer>
+        </article>
+
+        <article class="news-card news-card--feed" data-channel="pulse" data-story-id="feed-6" style="view-transition-name: feed-6">
+          <header>
+            <div class="news-meta">
+              <span class="news-tag">PULSE</span>
+              <time datetime="2026-11-24T08:30+07:00">9 jam lalu</time>
+            </div>
+            <h3><a class="card-link" href="/pulse/klinik-digital-umkm-unsoed-ump-banyumas/">Mahasiswa Unsoed dan UMP Gelar Klinik Digital Gratis bagi Pelaku UMKM Banyumas</a></h3>
+          </header>
+          <p>Program pendampingan mencakup foto produk, pembukuan QRIS, dan optimasi peta usaha lokal di Purwokerto Selatan.</p>
+          <footer>
+            <span>Grendeng</span>
+            <span>3 menit baca</span>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+    <section class="stats-section" aria-labelledby="stats-heading">
+      <div class="section-head">
+        <h2 id="stats-heading" class="section-title">Angka Hari Ini</h2>
+        <span class="section-script">Snapshot Banyumas</span>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card" data-channel="tracker">
+          <span class="stat-val">78%</span>
+          <span class="stat-label">Progres Trotoar Jensud Tahap II</span>
+        </div>
+        <div class="stat-card" data-channel="signal">
+          <span class="stat-val">Rp48K</span>
+          <span class="stat-label">Rata-rata Cabai Rawit Pasar Wage</span>
+        </div>
+        <div class="stat-card" data-channel="radar">
+          <span class="stat-val">+34%</span>
+          <span class="stat-label">Okupansi Tiket KA Daop 5 Akhir Pekan</span>
+        </div>
+        <div class="stat-card" data-channel="pulse">
+          <span class="stat-val">40+</span>
+          <span class="stat-label">Tenant UMKM Pasar Malam Andhang</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="collage-section" aria-labelledby="channels-heading">
+      <div class="section-head">
+        <h2 id="channels-heading" class="section-title">Kanal purAIkerto</h2>
+        <span class="section-script">Empat sudut pandang</span>
+      </div>
+
+      <div class="collage-grid">
+        <a class="collage-panel" href="/radar/">
+          <div class="panel-art">
+            <div class="panel-halftone" aria-hidden="true"></div>
+            <span class="panel-num">01</span>
+            <div class="panel-footer">
+              <h3 class="panel-name">Radar</h3>
+              <span class="panel-script">koran banyumas</span>
+            </div>
+          </div>
+        </a>
+        <a class="collage-panel" href="/signal/">
+          <div class="panel-art">
+            <div class="panel-halftone" aria-hidden="true"></div>
+            <span class="panel-num">02</span>
+            <div class="panel-footer">
+              <h3 class="panel-name">Signal</h3>
+              <span class="panel-script">kampus &amp; sekolah</span>
+            </div>
+          </div>
+        </a>
+        <a class="collage-panel" href="/pulse/">
+          <div class="panel-art">
+            <div class="panel-halftone" aria-hidden="true"></div>
+            <span class="panel-num">03</span>
+            <div class="panel-footer">
+              <h3 class="panel-name">Pulse</h3>
+              <span class="panel-script">pemkab banyumas</span>
+            </div>
+          </div>
+        </a>
+        <a class="collage-panel" href="/tracker/">
+          <div class="panel-art">
+            <div class="panel-halftone" aria-hidden="true"></div>
+            <span class="panel-num">04</span>
+            <div class="panel-footer">
+              <h3 class="panel-name">Tracker</h3>
+              <span class="panel-script">aduan &amp; harga pasar</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="quick-reader" class="reader-dialog" closedby="any" aria-labelledby="reader-title">
+    <div class="reader-head">
+      <div class="news-meta">
+        <span class="news-tag" id="reader-tag">RADAR</span>
+        <time id="reader-time"></time>
+        <span id="reader-readtime"></span>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="reader-close" autofocus>← Kembali</button>
+      </form>
+    </div>
+    <div class="reader-shell">
+      <h1 id="reader-title" class="reader-title"></h1>
+      <div id="reader-body" class="reader-body"></div>
+      <div class="reader-foot">
+        <span id="reader-byline"></span>
+        <a id="reader-channel-link" class="reader-link" href="/radar/">Baca Artikel Lengkap →</a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="search-dialog" class="search-dialog" closedby="any" aria-labelledby="search-title">
+    <div class="reader-head">
+      <h1 id="search-title" class="search-title">Cari di purAIkerto</h1>
+      <form method="dialog">
+        <button type="submit" class="reader-close">Tutup</button>
+      </form>
+    </div>
+    <label for="search-input" class="visually-hidden">Kata kunci berita atau kanal</label>
+    <input id="search-input" class="search-input" type="search" placeholder="Cari berita Banyumas, pasar, kereta, atau kanal..." autocomplete="off" autofocus />
+    <p id="search-status" class="search-status" role="status"></p>
+    <ul id="search-results" class="search-results"></ul>
+  </dialog>
+
+  <footer class="site-footer">
+    <span>© 2026 purAIkerto. All rights reserved.</span>
+    <a class="footer-top" href="#top">↑ Ke Atas</a>
+    <span>LEONIDA EDITION</span>
+  </footer>
+  <script src="/assets/main.js?v=22"></script>
 </body>
 </html>
