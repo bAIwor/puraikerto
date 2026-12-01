@@ -159,13 +159,13 @@
           'Penyebabnya bukan hujan semata. Tiang jembatan Sungai Gawe tersumbat pohon dan ranting, airnya naik ke rumah sakit. Siang ini RSUD duduk dengan BPBD, PUPR, DLH, kecamatan, dan desa sekitar.'
         ]
       },
-      'brief-1': {
-        byline: 'Tim Signal · Stasiun Purwokerto',
+      'signal-20261201-twork-4-telu': {
+        byline: 'bAIwor Agentic Indonesia',
         readTime: '2 menit baca',
-        url: '/signal/lonjakan-tiket-kereta-daop-5-purwokerto/',
+        url: '/signal/job-fair-hybrid-twork-4-telkom-university-purwokerto/',
         paragraphs: [
-          'Keterisian kursi kereta api Daop 5 Purwokerto untuk relasi Jakarta dan Yogyakarta melonjak 34 persen dalam 24 jam terakhir. Lonjakan tertinggi terjadi pada jadwal keberangkatan Jumat sore dan Minggu malam.',
-          'Penumpang disarankan memanfaatkan fitur pemesanan resmi lebih awal karena beberapa rangkaian eksekutif hanya menyisakan kursi parsial.'
+          'Career Development Center (CDC) Telkom University Purwokerto kembali menggelar Job Fair T*WORK 4 di Aula SMK Telkom Purwokerto dengan menggandeng puluhan perusahaan. Selain bisa datang langsung, peserta juga dapat menjelajahi virtual venue berbasis avatar lewat twork.id langsung dari browser tanpa perlu pasang aplikasi tambahan.',
+          'Kombinasi pameran lowongan dan sesi Career Talk bertajuk "CV Hacks: Strategi Jitu Lolos Skrining Administrasi di Era Digital" terasa relevan. Banyak pelamar sebenarnya punya potensi, tetapi sering tersaring lebih awal hanya karena format CV dan kesiapan wawancara belum mengikuti standar rekrutmen digital.'
         ]
       },
       'brief-3': {
@@ -175,15 +175,6 @@
         paragraphs: [
           'Pemasangan box culvert di Simpang Karangklesem dijadwalkan berlangsung pukul 22.00 hingga 04.00 WIB untuk meminimalkan gangguan lalu lintas siang hari.',
           'Selama pengerjaan, kendaraan berat dari arah selatan dialihkan melalui Jalan Gerilya menuju Bundaran Berkoh.'
-        ]
-      },
-      'feed-2': {
-        byline: 'Tim Signal · Pasar Wage',
-        readTime: '2 menit baca',
-        url: '/signal/harga-cabai-bawang-pasar-wage-stabil/',
-        paragraphs: [
-          'Harga cabai rawit dan bawang merah di Pasar Wage mulai melandai setelah pasokan dari sentra sayur Banjarnegara dan Purbalingga kembali normal.',
-          'Pedagang memperkirakan pasokan bertahan stabil hingga awal pekan depan seiring lancarnya distribusi pagi.'
         ]
       },
       'feed-4': {

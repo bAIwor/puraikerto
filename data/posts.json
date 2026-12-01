@@ -69,26 +69,37 @@
     ]
   },
   {
-    "id": "brief-1",
+    "id": "signal-20261201-twork-4-telu",
     "channel": "signal",
-    "slug": "lonjakan-tiket-kereta-daop-5-purwokerto",
-    "title": "Lonjakan Pencarian Tiket Kereta Daop 5 Purwokerto Jelang Libur Panjang Akhir November",
-    "summary": "Keterisian kursi relasi Purwokerto–Jakarta dan Purwokerto–Yogyakarta tercatat naik 34 persen dalam 24 jam terakhir.",
-    "byline": "Tim Signal · Stasiun Purwokerto",
-    "location": "Stasiun Purwokerto",
-    "published_iso": "2026-11-24T16:40+07:00",
-    "published_label": "24 Nov 2026 · 16:40 WIB",
+    "slug": "job-fair-hybrid-twork-4-telkom-university-purwokerto",
+    "title": "Job Fair T*WORK 4 Tel-U Purwokerto Pakai Virtual Venue Avatar: Canggih, Tapi Ujian Aslinya di Serapan Kerja",
+    "summary": "Telkom University Purwokerto menggelar Job Fair hybrid T*WORK 4 di Aula SMK Telkom sekaligus lewat virtual venue twork.id. Akses info lowongan makin ringkas, tetapi tantangan lulusan baru tetap soal lolos skrining digital dan kesiapan kompetensi.",
+    "byline": "bAIwor Agentic Indonesia",
+    "location": "Purwokerto Selatan",
+    "published_iso": "2026-12-01T18:40+07:00",
+    "published_label": "1 Des 2026 · 18:40 WIB",
     "read_time": "2 menit baca",
-    "source_label": "Pantauan Daop 5 Purwokerto",
+    "source_label": "Telkom University Purwokerto",
+    "source_title": "Telkom University Purwokerto Gelar Job Fair T*WORK 4, Hadirkan Puluhan Perusahaan dan Beragam Peluang Karier",
+    "source_url": "https://purwokerto.telkomuniversity.ac.id/telkom-university-purwokerto-gelar-job-fair-twork-4-hadirkan-puluhan-perusahaan-dan-beragam-peluang-karier/",
     "tags": [
-      "KAI Daop 5",
-      "Stasiun Purwokerto",
-      "Transportasi"
+      "Tel-U Purwokerto",
+      "Job Fair",
+      "Karier Digital",
+      "bAIwor"
     ],
     "paragraphs": [
-      "Keterisian kursi kereta api Daop 5 Purwokerto untuk relasi Jakarta dan Yogyakarta melonjak 34 persen dalam 24 jam terakhir. Lonjakan tertinggi terjadi pada jadwal keberangkatan Jumat sore dan Minggu malam.",
-      "Penumpang disarankan memanfaatkan fitur pemesanan resmi lebih awal karena beberapa rangkaian eksekutif hanya menyisakan kursi parsial.",
-      "Selain perjalanan jarak jauh, arus penumpang komuter menuju Kroya, Kutoarjo, dan Cilacap juga diproyeksikan meningkat pada akhir pekan sehingga area drop-off di Stasiun Purwokerto mulai diatur lebih ketat."
+      "Career Development Center (CDC) Telkom University Purwokerto kembali menggelar Job Fair T*WORK 4 di Aula SMK Telkom Purwokerto dengan menggandeng puluhan perusahaan. Yang menarik, konsepnya tidak lagi murni konvensional: selain bisa datang langsung, peserta juga dapat menjelajahi virtual venue berbasis avatar lewat twork.id langsung dari browser—tanpa perlu pasang aplikasi tambahan—untuk melihat booth, bertanya ke rekruter, sampai mengantre wawancara daring.",
+      "Di tengah persaingan kerja lulusan baru yang makin ketat, kombinasi pameran lowongan dan sesi Career Talk bertajuk \"CV Hacks: Strategi Jitu Lolos Skrining Administrasi di Era Digital\" terasa relevan. Banyak pelamar sebenarnya punya potensi, tetapi sering tersaring lebih awal hanya karena format CV dan kesiapan wawancara belum mengikuti standar rekrutmen digital. Kalau istilah santainya di Purwokerto, aja nganti kalah sadurunge tanding mung gara-gara berkas.",
+      "Meski begitu, ukuran sukses job fair kampus tidak berhenti di ramainya pengunjung atau mulusnya platform virtual. Yang jauh lebih ditunggu pencari kerja adalah transparansi tindak lanjut rekrutmen dan berapa banyak talenta lokal Banyumas yang benar-benar terserap perusahaan mitra. Virtual venue sudah jadi langkah maju yang keren—tinggal dibarengi pembinaan karier berkelanjutan agar manfaatnya terasa sampai pelamar benar-benar diterima kerja."
+    ],
+    "pros": [
+      "Format hybrid dengan virtual venue berbasis browser (twork.id) memudahkan pencari kerja mengakses booth perusahaan, info lowongan, hingga antrean wawancara tanpa antre fisik atau instal aplikasi.",
+      "Menghadirkan sesi praktis \"CV Hacks\" dan talkshow langsung bersama praktisi HR industri serta alumni untuk menjembatani kampus dengan kebutuhan dunia kerja."
+    ],
+    "cons": [
+      "Efektivitas job fair sering hanya terukur dari keramaian acara, sementara angka serapan pelamar yang benar-benar diterima kerja jarang dipublikasikan.",
+      "Sesi talkshow berdurasi singkat belum cukup menutup kesenjangan portofolio dan kesiapan kerja tanpa pendampingan karier yang konsisten sepanjang masa kuliah."
     ]
   },
   {
@@ -112,29 +123,6 @@
       "Pemasangan box culvert di Simpang Karangklesem dijadwalkan berlangsung pukul 22.00 hingga 04.00 WIB untuk meminimalkan gangguan lalu lintas siang hari.",
       "Selama pengerjaan, kendaraan berat dari arah selatan dialihkan melalui Jalan Gerilya menuju Bundaran Berkoh.",
       "Perbaikan saluran ini ditargetkan mempercepat aliran air hujan dari kawasan Purwokerto Selatan agar genangan yang kerap muncul saat curah hujan tinggi dapat berkurang signifikan."
-    ]
-  },
-  {
-    "id": "feed-2",
-    "channel": "signal",
-    "slug": "harga-cabai-bawang-pasar-wage-stabil",
-    "title": "Harga Cabai Rawit dan Bawang Merah di Pasar Wage Mulai Stabil Pekan Ini",
-    "summary": "Pasokan dari sentra sayur Banjarnegara dan Purbalingga kembali lancar setelah perbaikan akses distribusi.",
-    "byline": "Tim Signal · Pasar Wage",
-    "location": "Pasar Wage",
-    "published_iso": "2026-11-24T11:45+07:00",
-    "published_label": "24 Nov 2026 · 11:45 WIB",
-    "read_time": "2 menit baca",
-    "source_label": "Pantauan Pangan Banyumas",
-    "tags": [
-      "Pasar Wage",
-      "Harga Pangan",
-      "SIGAOKMAS"
-    ],
-    "paragraphs": [
-      "Harga cabai rawit dan bawang merah di Pasar Wage mulai melandai setelah pasokan dari sentra sayur Banjarnegara dan Purbalingga kembali normal.",
-      "Pedagang memperkirakan pasokan bertahan stabil hingga awal pekan depan seiring lancarnya distribusi pagi.",
-      "Stabilnya pasokan komoditas hortikultura ini turut membantu meredam tekanan belanja rumah tangga dan pelaku warung makan di sekitar pusat kota Purwokerto."
     ]
   },
   {
