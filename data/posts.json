@@ -54,29 +54,6 @@
     ]
   },
   {
-    "id": "lead-1",
-    "channel": "radar",
-    "slug": "revitalisasi-pedestrian-jalan-jenderal-soedirman",
-    "title": "Revitalisasi Koridor Jalan Jenderal Soedirman Purwokerto Masuki Tahap Akhir Penataan Pedestrian",
-    "summary": "Dinas Pekerjaan Umum Banyumas menargetkan jalur pedestrian dan penerangan tematik di pusat kota Purwokerto rampung sebelum libur akhir tahun. Sejumlah titik parkir dialihkan ke kantong parkir baru untuk mengurangi kepadatan sore hari.",
-    "byline": "Redaksi purAIkerto · Purwokerto",
-    "location": "Purwokerto",
-    "published_iso": "2026-11-24T17:15+07:00",
-    "published_label": "24 Nov 2026 · 17:15 WIB",
-    "read_time": "3 menit baca",
-    "source_label": "Liputan Lapangan purAIkerto",
-    "tags": [
-      "Purwokerto",
-      "Jalan Jenderal Soedirman",
-      "Pedestrian"
-    ],
-    "paragraphs": [
-      "Dinas Pekerjaan Umum Banyumas menargetkan jalur pedestrian dan penerangan tematik di koridor Jalan Jenderal Soedirman rampung sebelum libur akhir tahun. Pekerjaan saat ini berfokus pada perapian batu andesit dan pemasangan lampu taman di sisi utara.",
-      "Untuk mengurangi kepadatan sore hari, sejumlah titik parkir badan jalan dialihkan ke kantong parkir baru di sekitar Jalan Masjid dan eks-area pertokoan. Petugas Dishub ditempatkan di tiga simpang utama selama masa penyesuaian.",
-      "Penataan koridor utama kota ini juga dilengkapi jalur pemandu disabilitas dan bangku taman di beberapa segmen strategis antara Simpang Palma hingga kawasan Alun-Alun Purwokerto agar pejalan kaki lebih aman dan nyaman pada malam hari."
-    ]
-  },
-  {
     "id": "brief-1",
     "channel": "signal",
     "slug": "lonjakan-tiket-kereta-daop-5-purwokerto",
@@ -123,29 +100,6 @@
     ]
   },
   {
-    "id": "feed-1",
-    "channel": "radar",
-    "slug": "imbauan-bmkg-hujan-lebat-lereng-slamet",
-    "title": "BMKG Imbau Warga Lereng Slamet Waspadai Hujan Lebat Disertai Angin Kencang Sore Ini",
-    "summary": "Potensi awan konvektif terpantau di wilayah Baturraden, Sumbang, dan Cilongok hingga pukul 20.00 WIB.",
-    "byline": "Tim Radar · Baturraden",
-    "location": "Baturraden",
-    "published_iso": "2026-11-24T13:10+07:00",
-    "published_label": "24 Nov 2026 · 13:10 WIB",
-    "read_time": "2 menit baca",
-    "source_label": "Peringatan Cuaca BMKG",
-    "tags": [
-      "BMKG",
-      "Baturraden",
-      "Gunung Slamet"
-    ],
-    "paragraphs": [
-      "BMKG memantau pertumbuhan awan konvektif di lereng selatan Gunung Slamet yang berpotensi memicu hujan lebat disertai hembusan angin hingga pukul 20.00 WIB.",
-      "Pengendara di jalur wisata Baturraden diminta mewaspadai jarak pandang terbatas dan potensi ranting patah.",
-      "Warga di sekitar aliran sungai dan perbukitan wilayah Baturraden, Sumbang, serta Cilongok juga diimbau memantau kondisi drainase lingkungan dan segera melapor ke BPBD apabila muncul tanda-tanda longsor atau luapan air."
-    ]
-  },
-  {
     "id": "feed-2",
     "channel": "signal",
     "slug": "harga-cabai-bawang-pasar-wage-stabil",
@@ -189,29 +143,6 @@
       "Mal Pelayanan Publik (MPP) Banyumas membuka layanan tambahan Sabtu pagi untuk pengecekan pajak daerah dan pembaruan dokumen kependudukan.",
       "Langkah ini ditujukan bagi pekerja dan pelaku usaha yang kesulitan mengurus administrasi pada hari kerja.",
       "Warga diimbau membawa dokumen asli pendukung seperti KTP-el dan Kartu Keluarga serta memeriksa jadwal kuota antrean harian sebelum datang ke lokasi."
-    ]
-  },
-  {
-    "id": "feed-5",
-    "channel": "radar",
-    "slug": "uji-coba-lampu-penyeberangan-pintar-rs-margono",
-    "title": "Dishub Uji Coba Lampu Penyeberangan Pintar di Depan RS Margono Soekarjo",
-    "summary": "Tombol penyeberangan berbasis sensor suara disiapkan untuk membantu pasien dan pejalan kaki saat jam besuk ramai.",
-    "byline": "Tim Radar · Berkoh",
-    "location": "Berkoh",
-    "published_iso": "2026-11-24T09:15+07:00",
-    "published_label": "24 Nov 2026 · 09:15 WIB",
-    "read_time": "2 menit baca",
-    "source_label": "Dishub & Keselamatan Jalan",
-    "tags": [
-      "RS Margono",
-      "Berkoh",
-      "Dishub Banyumas"
-    ],
-    "paragraphs": [
-      "Dinas Perhubungan menguji coba lampu penyeberangan pintar di depan RSUD Prof. Dr. Margono Soekarjo dengan sensor suara untuk pejalan kaki.",
-      "Evaluasi durasi lampu hijau penyeberangan akan dilakukan selama dua pekan ke depan pada jam besuk.",
-      "Fasilitas ini dirancang untuk menekan risiko kecelakaan di ruas Jalan Dr. Gumbreg yang dikenal memiliki lalu lintas padat kendaraan antarwilayah."
     ]
   }
 ]
