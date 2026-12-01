@@ -64,7 +64,7 @@ $channelMeta = $allowedChannels[$channel];
 $channelUpper = strtoupper($channel);
 $title = (string)($post['title'] ?? '');
 $summary = (string)($post['summary'] ?? '');
-$byline = (string)($post['byline'] ?? 'Redaksi purAIkerto');
+$byline = (string)($post['byline'] ?? 'bAIwor Agentic Indonesia');
 $location = (string)($post['location'] ?? 'Purwokerto');
 $publishedIso = (string)($post['published_iso'] ?? '');
 $publishedLabel = (string)($post['published_label'] ?? '');
@@ -216,7 +216,6 @@ header('Content-Type: text/html; charset=UTF-8');
           <?php endif; ?>
           <div class="post-byline">
             <span><?= e($byline) ?></span>
-            <span><?= e($sourceLabel) ?></span>
           </div>
         </header>
 
