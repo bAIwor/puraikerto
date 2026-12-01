@@ -100,6 +100,12 @@ if ($agentDisclaimer === '') {
 }
 $tags = is_array($post['tags'] ?? null) ? $post['tags'] : [];
 $paragraphs = is_array($post['paragraphs'] ?? null) ? $post['paragraphs'] : [];
+$pros = is_array($post['pros'] ?? null)
+    ? array_values(array_filter(array_map(static fn($item): string => trim((string)$item), $post['pros']), static fn(string $s): bool => $s !== ''))
+    : [];
+$cons = is_array($post['cons'] ?? null)
+    ? array_values(array_filter(array_map(static fn($item): string => trim((string)$item), $post['cons']), static fn(string $s): bool => $s !== ''))
+    : [];
 
 $canonicalUrl = 'https://puraikerto.my.id/' . $channel . '/' . $slug . '/';
 $pageTitle = $title . ' | ' . $channelUpper . ' · purAIkerto';
@@ -152,7 +158,7 @@ header('Content-Type: text/html; charset=UTF-8');
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@500;700&family=Yellowtail&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/style.css?v=25" />
+  <link rel="stylesheet" href="/assets/style.css?v=26" />
 </head>
 <body id="top" class="post-page" data-channel="<?= e($channel) ?>">
   <div class="scroll-progress" id="scroll-progress"></div>
@@ -224,6 +230,34 @@ header('Content-Type: text/html; charset=UTF-8');
           <p><?= e((string)$p) ?></p>
           <?php endforeach; ?>
         </div>
+
+        <?php if (!empty($pros) || !empty($cons)): ?>
+        <div class="post-pros-cons-wrap">
+          <h2 class="post-pros-cons-heading">Pros &amp; Cons</h2>
+          <div class="post-pros-cons">
+            <?php if (!empty($pros)): ?>
+            <div class="post-pros-cons-card post-pros-cons-card--pros">
+              <h3 class="post-pros-cons-title"><span class="post-pros-cons-mark" aria-hidden="true">+</span> Pros</h3>
+              <ul class="post-pros-cons-list" role="list">
+                <?php foreach ($pros as $pro): ?>
+                <li><?= e($pro) ?></li>
+                <?php endforeach; ?>
+              </ul>
+            </div>
+            <?php endif; ?>
+            <?php if (!empty($cons)): ?>
+            <div class="post-pros-cons-card post-pros-cons-card--cons">
+              <h3 class="post-pros-cons-title"><span class="post-pros-cons-mark" aria-hidden="true">−</span> Cons</h3>
+              <ul class="post-pros-cons-list" role="list">
+                <?php foreach ($cons as $con): ?>
+                <li><?= e($con) ?></li>
+                <?php endforeach; ?>
+              </ul>
+            </div>
+            <?php endif; ?>
+          </div>
+        </div>
+        <?php endif; ?>
 
         <footer class="post-footer">
           <?php if ($sourceUrl !== ''): ?>
