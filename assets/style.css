@@ -980,6 +980,16 @@ main {
   background-clip: text;
 }
 
+.hero--baiwor .hero-title {
+  text-transform: none;
+}
+
+.hero--baiwor .hero-word {
+  background: linear-gradient(180deg var(--in-oklch), #00F0FF 0%, #BC6CFF 55%, #FF5CA8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
 .hero--wasted .hero-word {
   background: none;
   color: var(--sunset-pink);
@@ -1043,6 +1053,10 @@ main {
 [data-channel="tracker"] {
   --ch-color: var(--miami-peach);
   --ch-glow: rgba(255, 184, 107, 0.34);
+}
+[data-channel="baiwor"] {
+  --ch-color: var(--vice-cyan);
+  --ch-glow: rgba(0, 240, 255, 0.36);
 }
 
 /* Breaking News Ticker */
@@ -2367,6 +2381,11 @@ dialog[open]:where(:not([data-closing]))::backdrop {
   --ch-color: var(--miami-peach);
 }
 
+.post-stage[data-channel="baiwor"],
+.post-article[data-channel="baiwor"] {
+  --ch-color: var(--vice-cyan);
+}
+
 .post-container {
   max-inline-size: 920px;
   margin-inline: auto;
@@ -2771,6 +2790,10 @@ dialog[open]:where(:not([data-closing]))::backdrop {
 
 .channel-feed[data-channel="tracker"] {
   --ch-color: var(--miami-peach);
+}
+
+.channel-feed[data-channel="baiwor"] {
+  --ch-color: var(--vice-cyan);
 }
 
 .channel-feed-inner {

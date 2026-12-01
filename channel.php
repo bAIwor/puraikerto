@@ -50,6 +50,13 @@ $channels = [
         'num'    => '04 / 04',
         'desc'   => 'Pantauan aduan warga Lapak Aduan Banyumas dan harga bahan pokok harian SIGAOKMAS 24 pasar.',
     ],
+    'baiwor' => [
+        'label'  => 'bAIwor',
+        'upper'  => 'bAIwor',
+        'script' => 'kolom ai permanen',
+        'num'    => 'ARSIP PERMANEN · AI',
+        'desc'   => 'Tulisan, analisis tren, model, coding agent, dan perkembangan AI berbahasa Indonesia yang ditulis permanen oleh bAIwor.',
+    ],
 ];
 
 if (!isset($channels[$channel])) {
@@ -57,7 +64,7 @@ if (!isset($channels[$channel])) {
 }
 
 $meta = $channels[$channel];
-$postsPath = __DIR__ . '/data/posts.json';
+$postsPath = $channel === 'baiwor' ? __DIR__ . '/data/baiwor-posts.json' : __DIR__ . '/data/posts.json';
 $allPosts = [];
 if (is_file($postsPath)) {
     $rawJson = file_get_contents($postsPath);
@@ -100,7 +107,7 @@ header('Content-Type: text/html; charset=UTF-8');
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@500;700&family=Yellowtail&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/style.css?v=26" />
+  <link rel="stylesheet" href="/assets/style.css?v=27" />
 </head>
 <body id="top">
   <div class="scroll-progress" id="scroll-progress"></div>
@@ -133,6 +140,7 @@ header('Content-Type: text/html; charset=UTF-8');
           <li><a href="/signal/"<?= $channel === 'signal' ? ' aria-current="page"' : '' ?>>Signal</a></li>
           <li><a href="/pulse/"<?= $channel === 'pulse' ? ' aria-current="page"' : '' ?>>Pulse</a></li>
           <li><a href="/tracker/"<?= $channel === 'tracker' ? ' aria-current="page"' : '' ?>>Tracker</a></li>
+          <li><a href="/baiwor/"<?= $channel === 'baiwor' ? ' aria-current="page"' : '' ?>>bAIwor</a></li>
         </ul>
       </nav>
     </div>
@@ -193,9 +201,9 @@ header('Content-Type: text/html; charset=UTF-8');
         </nav>
 
         <div class="section-head">
-          <h2 id="channel-feed-heading" class="section-title">Artikel <?= e($meta['label']) ?></h2>
+          <h2 id="channel-feed-heading" class="section-title"><?= $channel === 'baiwor' ? 'Kolom bAIwor' : 'Artikel ' . e($meta['label']) ?></h2>
           <span class="section-script"><?= e($meta['script']) ?></span>
-          <span class="feed-count"><?= $postCount ?> berita</span>
+          <span class="feed-count"><?= $postCount ?> <?= $channel === 'baiwor' ? 'artikel' : 'berita' ?></span>
         </div>
 
         <?php if ($postCount > 0): ?>

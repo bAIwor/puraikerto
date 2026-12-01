@@ -27,13 +27,14 @@ $allowedChannels = [
     'signal'  => ['label' => 'Signal',  'subtitle' => 'Kampus & Sekolah'],
     'pulse'   => ['label' => 'Pulse',   'subtitle' => 'Pemkab Banyumas'],
     'tracker' => ['label' => 'Tracker', 'subtitle' => 'Aduan & Harga Pasar'],
+    'baiwor'  => ['label' => 'bAIwor',  'subtitle' => 'Kolom AI Permanen'],
 ];
 
 if (!isset($allowedChannels[$channel]) || $slug === '' || !preg_match('/^[a-z0-9-]+$/', $slug)) {
     render_404();
 }
 
-$postsPath = __DIR__ . '/data/posts.json';
+$postsPath = $channel === 'baiwor' ? __DIR__ . '/data/baiwor-posts.json' : __DIR__ . '/data/posts.json';
 if (!is_file($postsPath)) {
     render_404();
 }
@@ -61,7 +62,7 @@ if ($post === null) {
 }
 
 $channelMeta = $allowedChannels[$channel];
-$channelUpper = strtoupper($channel);
+$channelUpper = $channel === 'baiwor' ? 'bAIwor' : strtoupper($channel);
 $title = (string)($post['title'] ?? '');
 $summary = (string)($post['summary'] ?? '');
 $byline = trim((string)($post['byline'] ?? ''));
@@ -161,7 +162,7 @@ header('Content-Type: text/html; charset=UTF-8');
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@500;700&family=Yellowtail&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/style.css?v=26" />
+  <link rel="stylesheet" href="/assets/style.css?v=27" />
 </head>
 <body id="top" class="post-page" data-channel="<?= e($channel) ?>">
   <div class="scroll-progress" id="scroll-progress"></div>
@@ -194,6 +195,7 @@ header('Content-Type: text/html; charset=UTF-8');
           <li><a href="/signal/"<?= $channel === 'signal' ? ' aria-current="page"' : '' ?>>Signal</a></li>
           <li><a href="/pulse/"<?= $channel === 'pulse' ? ' aria-current="page"' : '' ?>>Pulse</a></li>
           <li><a href="/tracker/"<?= $channel === 'tracker' ? ' aria-current="page"' : '' ?>>Tracker</a></li>
+          <li><a href="/baiwor/"<?= $channel === 'baiwor' ? ' aria-current="page"' : '' ?>>bAIwor</a></li>
         </ul>
       </nav>
     </div>
@@ -293,7 +295,7 @@ header('Content-Type: text/html; charset=UTF-8');
           <?php endif; ?>
 
           <div class="post-actions">
-            <a class="post-action-btn post-action-btn--primary" href="/<?= e($channel) ?>/">← Kembali ke Kanal <?= e($channelUpper) ?></a>
+            <a class="post-action-btn post-action-btn--primary" href="/<?= e($channel) ?>/"><?= $channel === 'baiwor' ? '← Kembali ke Kolom bAIwor' : '← Kembali ke Kanal ' . e($channelUpper) ?></a>
             <a class="post-action-btn" href="/">← Beranda</a>
           </div>
         </footer>
