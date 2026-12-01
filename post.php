@@ -342,6 +342,6 @@ header('Content-Type: text/html; charset=UTF-8');
     <a class="footer-top" href="#top">↑ Ke Atas</a>
     <span>LEONIDA EDITION</span>
   </footer>
-  <script src="/assets/main.js?v=24"></script>
+  <script src="/assets/main.js?v=25"></script>
 </body>
 </html>

@@ -1,3 +1,141 @@
+<?php
+declare(strict_types=1);
+
+function e(string $value): string
+{
+    return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
+
+function format_id_date(int $ts): string
+{
+    $days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+    $months = [1 => 'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+    $tz = new DateTimeZone('Asia/Jakarta');
+    $dt = (new DateTimeImmutable('@' . $ts))->setTimezone($tz);
+    $dayName = $days[(int)$dt->format('w')] ?? '';
+    $monthName = $months[(int)$dt->format('n')] ?? $dt->format('M');
+    return $dayName . ', ' . (int)$dt->format('j') . ' ' . $monthName . ' ' . $dt->format('Y');
+}
+
+function format_short_date(string $iso, string $fallbackLabel): string
+{
+    $ts = $iso !== '' ? strtotime($iso) : false;
+    if ($ts === false) {
+        return $fallbackLabel !== '' ? $fallbackLabel : 'Hari ini';
+    }
+    $months = [1 => 'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+    $tz = new DateTimeZone('Asia/Jakarta');
+    $dt = (new DateTimeImmutable('@' . $ts))->setTimezone($tz);
+    $monthName = $months[(int)$dt->format('n')] ?? $dt->format('M');
+    return (int)$dt->format('j') . ' ' . $monthName . ' ' . $dt->format('Y');
+}
+
+$postsPath = __DIR__ . '/data/posts.json';
+$rawPosts = [];
+if (is_file($postsPath)) {
+    $rawJson = file_get_contents($postsPath);
+    $decoded = json_decode($rawJson !== false ? $rawJson : '[]', true);
+    if (is_array($decoded)) {
+        $rawPosts = $decoded;
+    }
+}
+
+$channelOrder = ['radar', 'signal', 'pulse', 'tracker'];
+$posts = [];
+foreach ($rawPosts as $idx => $item) {
+    if (!is_array($item)) {
+        continue;
+    }
+    $ch = strtolower(trim((string)($item['channel'] ?? '')));
+    $slug = strtolower(trim((string)($item['slug'] ?? '')));
+    if (!in_array($ch, $channelOrder, true) || $slug === '') {
+        continue;
+    }
+    $id = trim((string)($item['id'] ?? ($ch . '-' . $idx)));
+    $byline = trim((string)($item['byline'] ?? ''));
+    if ($byline === '' || strtolower($byline) === 'baiwor') {
+        $byline = 'bAIwor Agentic Indonesia';
+    }
+    $pubIso = trim((string)($item['published_iso'] ?? ''));
+    $ts = $pubIso !== '' ? strtotime($pubIso) : false;
+    $posts[] = [
+        'id'              => $id,
+        'vt_name'         => preg_replace('/[^a-zA-Z0-9_-]/', '-', $id) ?: ('post-' . $idx),
+        'channel'         => $ch,
+        'channel_upper'   => strtoupper($ch),
+        'slug'            => $slug,
+        'url'             => '/' . $ch . '/' . $slug . '/',
+        'title'           => (string)($item['title'] ?? ''),
+        'summary'         => (string)($item['summary'] ?? ''),
+        'byline'          => $byline,
+        'location'        => (string)($item['location'] ?? 'Purwokerto'),
+        'published_iso'   => $pubIso,
+        'published_label' => (string)($item['published_label'] ?? ''),
+        'read_time'       => (string)($item['read_time'] ?? '2 menit baca'),
+        'paragraphs'      => is_array($item['paragraphs'] ?? null) ? array_values($item['paragraphs']) : [],
+        'ts'              => $ts !== false ? $ts : 0,
+        'idx'             => $idx,
+    ];
+}
+
+usort($posts, static function (array $a, array $b): int {
+    if ($a['ts'] !== $b['ts']) {
+        return $b['ts'] <=> $a['ts'];
+    }
+    return $a['idx'] <=> $b['idx'];
+});
+
+$byChannel = [];
+foreach ($channelOrder as $ch) {
+    foreach ($posts as $p) {
+        if ($p['channel'] === $ch) {
+            $byChannel[$ch] = $p;
+            break;
+        }
+    }
+}
+
+$latestTs = 0;
+foreach ($posts as $p) {
+    if ($p['ts'] > $latestTs) {
+        $latestTs = $p['ts'];
+    }
+}
+if ($latestTs <= 0) {
+    $latestTs = time();
+}
+
+$tz = new DateTimeZone('Asia/Jakarta');
+$latestDt = (new DateTimeImmutable('@' . $latestTs))->setTimezone($tz);
+$briefTimeIso = $latestDt->format('c');
+$briefTimeLabel = 'Diperbarui ' . $latestDt->format('H:i') . ' WIB';
+$sectionDateIso = $latestDt->format('Y-m-d');
+$sectionDateLabel = format_id_date($latestTs);
+
+$leadPost = $byChannel['radar'] ?? ($posts[0] ?? null);
+$railPosts = [];
+foreach ($channelOrder as $ch) {
+    if (!isset($byChannel[$ch])) {
+        continue;
+    }
+    if ($leadPost !== null && $byChannel[$ch]['id'] === $leadPost['id']) {
+        continue;
+    }
+    $railPosts[] = $byChannel[$ch];
+}
+
+$storiesMap = [];
+foreach ($posts as $p) {
+    $storiesMap[$p['id']] = [
+        'byline'     => $p['byline'],
+        'readTime'   => $p['read_time'],
+        'url'        => $p['url'],
+        'paragraphs' => array_slice(array_map('strval', $p['paragraphs']), 0, 2),
+    ];
+}
+
+header('Content-Type: text/html; charset=UTF-8');
+?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -115,16 +253,14 @@
       <span class="ticker-label">BREAKING</span>
       <div class="ticker-viewport">
         <ul class="ticker-track">
-          <li><a href="/radar/hampir-6-ribu-agen-perlinsos-banyumas-tidak-aktif/"><span class="ticker-tag" data-channel="radar">RADAR</span> Hampir 6 ribu agen Perlinsos di Banyumas tercatat belum pernah aktif membantu registrasi bansos</a></li>
-          <li><a href="/signal/job-fair-hybrid-twork-4-telkom-university-purwokerto/"><span class="ticker-tag" data-channel="signal">SIGNAL</span> Tel-U Purwokerto gelar Job Fair hybrid T*WORK 4 lewat virtual venue avatar di twork.id</a></li>
-          <li><a href="/pulse/rapat-rsud-belum-cukup-sungai-gawe-masih-sumbat/"><span class="ticker-tag" data-channel="pulse">PULSE</span> RSUD Banyumas baru rapat hari ini, sumbatan Sungai Gawe belum dikeruk</a></li>
-          <li><a href="/tracker/cabai-rawit-di-atas-hap-aduan-petani-kunir-talas/"><span class="ticker-tag" data-channel="tracker">TRACKER</span> Cabai rawit Rp 64.405/kg, 13% di atas HAP; petani justru tanya harga kunir dan talas</a></li>
+          <?php foreach ($byChannel as $ch => $item): ?>
+          <li><a href="<?= e($item['url']) ?>"><span class="ticker-tag" data-channel="<?= e($ch) ?>"><?= e($item['channel_upper']) ?></span> <?= e($item['title']) ?></a></li>
+          <?php endforeach; ?>
         </ul>
         <ul class="ticker-track" aria-hidden="true">
-          <li><a href="/radar/hampir-6-ribu-agen-perlinsos-banyumas-tidak-aktif/" tabindex="-1"><span class="ticker-tag" data-channel="radar">RADAR</span> Hampir 6 ribu agen Perlinsos di Banyumas tercatat belum pernah aktif membantu registrasi bansos</a></li>
-          <li><a href="/signal/job-fair-hybrid-twork-4-telkom-university-purwokerto/" tabindex="-1"><span class="ticker-tag" data-channel="signal">SIGNAL</span> Tel-U Purwokerto gelar Job Fair hybrid T*WORK 4 lewat virtual venue avatar di twork.id</a></li>
-          <li><a href="/pulse/rapat-rsud-belum-cukup-sungai-gawe-masih-sumbat/" tabindex="-1"><span class="ticker-tag" data-channel="pulse">PULSE</span> RSUD Banyumas baru rapat hari ini, sumbatan Sungai Gawe belum dikeruk</a></li>
-          <li><a href="/tracker/cabai-rawit-di-atas-hap-aduan-petani-kunir-talas/" tabindex="-1"><span class="ticker-tag" data-channel="tracker">TRACKER</span> Cabai rawit Rp 64.405/kg, 13% di atas HAP; petani justru tanya harga kunir dan talas</a></li>
+          <?php foreach ($byChannel as $ch => $item): ?>
+          <li><a href="<?= e($item['url']) ?>" tabindex="-1"><span class="ticker-tag" data-channel="<?= e($ch) ?>"><?= e($item['channel_upper']) ?></span> <?= e($item['title']) ?></a></li>
+          <?php endforeach; ?>
         </ul>
       </div>
       <time id="live-clock" class="live-clock" aria-label="Waktu Purwokerto">--:-- WIB</time>
@@ -136,12 +272,12 @@
         <div class="brief-head">
           <span class="brief-badge">AI BRIEF · 30 DETIK</span>
           <h2 id="brief-heading" class="brief-title">Intisari Hari Ini</h2>
-          <time datetime="2026-12-01T18:40+07:00" class="brief-time">Diperbarui 18:40 WIB</time>
+          <time datetime="<?= e($briefTimeIso) ?>" class="brief-time"><?= e($briefTimeLabel) ?></time>
         </div>
         <ol class="brief-list">
-          <li><span class="brief-num" aria-hidden="true">01</span><span>5.781 agen Perlinsos di Banyumas tercatat belum pernah membantu registrasi bansos warga meski sudah terdaftar.</span></li>
-          <li><span class="brief-num" aria-hidden="true">02</span><span>RSUD Banyumas baru menggelar rapat mitigasi Selasa ini usai banjir Jumat malam akibat sumbatan Sungai Gawe.</span></li>
-          <li><span class="brief-num" aria-hidden="true">03</span><span>Telkom University Purwokerto gelar Job Fair hybrid T*WORK 4 dengan virtual venue avatar dan sesi CV Hacks era digital.</span></li>
+          <?php $num = 1; foreach ($byChannel as $item): ?>
+          <li><span class="brief-num" aria-hidden="true"><?= e(str_pad((string)$num, 2, '0', STR_PAD_LEFT)) ?></span><span><?= e($item['summary']) ?></span></li>
+          <?php $num += 1; endforeach; ?>
         </ol>
       </div>
     </section>
@@ -150,11 +286,12 @@
       <div class="section-head">
         <h2 id="news-heading" class="section-title">Headline Hari Ini</h2>
         <span class="section-script">Banyumas &amp; Sekitarnya</span>
-        <time datetime="2026-12-01" class="section-date">Selasa, 1 Des 2026</time>
+        <time datetime="<?= e($sectionDateIso) ?>" class="section-date"><?= e($sectionDateLabel) ?></time>
       </div>
 
       <div class="news-magazine">
-        <article class="news-card news-card--lead" data-channel="radar" data-story-id="radar-20261201-agen-perlinsos">
+        <?php if ($leadPost !== null): ?>
+        <article class="news-card news-card--lead" data-channel="<?= e($leadPost['channel']) ?>" data-story-id="<?= e($leadPost['id']) ?>">
           <div class="media news-lead-art" aria-hidden="true">
             <svg viewBox="0 0 640 360" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
               <defs>
@@ -189,58 +326,39 @@
               <circle cx="430" cy="242" r="3" fill="#FF5CA8"/>
               <rect width="640" height="360" fill="url(#leadDots)"/>
             </svg>
-            <span class="lead-badge">UTAMA · RADAR</span>
+            <span class="lead-badge">UTAMA · <?= e($leadPost['channel_upper']) ?></span>
           </div>
 
           <header>
             <div class="news-meta">
-              <span class="news-tag">RADAR</span>
-              <time datetime="2026-12-01T17:55+07:00">hari ini</time>
+              <span class="news-tag"><?= e($leadPost['channel_upper']) ?></span>
+              <time datetime="<?= e($leadPost['published_iso']) ?>"><?= e(format_short_date($leadPost['published_iso'], $leadPost['published_label'])) ?></time>
             </div>
-            <h3><a class="card-link" href="/radar/hampir-6-ribu-agen-perlinsos-banyumas-tidak-aktif/">Hampir 6 Ribu Agen Perlinsos di Banyumas Cuma &quot;Nama di Daftar&quot;: Gampang Daftar, Sepi Gerak?</a></h3>
+            <h3><a class="card-link" href="<?= e($leadPost['url']) ?>"><?= e($leadPost['title']) ?></a></h3>
           </header>
 
-          <p>Lebih dari 5.781 agen Perlindungan Sosial di Banyumas tercatat belum pernah membantu registrasi bansos warga. Angka keaktifan memang di atas 50 persen, tapi warga di desa tetap butuh agen yang benar-benar bisa diandalkan.</p>
+          <p><?= e($leadPost['summary']) ?></p>
 
           <footer>
-            <span>bAIwor Agentic Indonesia</span>
-            <span>2 menit baca</span>
+            <span><?= e($leadPost['byline']) ?></span>
+            <span><?= e($leadPost['read_time']) ?></span>
           </footer>
         </article>
+        <?php endif; ?>
 
         <div class="news-rail">
-          <article class="news-card news-card--brief" data-channel="signal" data-story-id="signal-20261201-twork-4-telu">
+          <?php foreach ($railPosts as $item): ?>
+          <article class="news-card news-card--brief" data-channel="<?= e($item['channel']) ?>" data-story-id="<?= e($item['id']) ?>">
             <header>
               <div class="news-meta">
-                <span class="news-tag">SIGNAL</span>
-                <time datetime="2026-12-01T18:40+07:00">hari ini</time>
+                <span class="news-tag"><?= e($item['channel_upper']) ?></span>
+                <time datetime="<?= e($item['published_iso']) ?>"><?= e(format_short_date($item['published_iso'], $item['published_label'])) ?></time>
               </div>
-              <h3><a class="card-link" href="/signal/job-fair-hybrid-twork-4-telkom-university-purwokerto/">Job Fair T*WORK 4 Tel-U Purwokerto Pakai Virtual Venue Avatar: Canggih, Tapi Ujian Aslinya di Serapan Kerja</a></h3>
+              <h3><a class="card-link" href="<?= e($item['url']) ?>"><?= e($item['title']) ?></a></h3>
             </header>
-            <p>Telkom University Purwokerto menggelar Job Fair hybrid T*WORK 4 di Aula SMK Telkom sekaligus lewat virtual venue twork.id.</p>
+            <p><?= e($item['summary']) ?></p>
           </article>
-
-          <article class="news-card news-card--brief" data-channel="pulse" data-story-id="pulse-20261201-sungai-gawe">
-            <header>
-              <div class="news-meta">
-                <span class="news-tag">PULSE</span>
-                <time datetime="2026-12-01T18:20+07:00">hari ini</time>
-              </div>
-              <h3><a class="card-link" href="/pulse/rapat-rsud-belum-cukup-sungai-gawe-masih-sumbat/">RSUD Banyumas Baru Rapat Hari Ini, Padahal Airnya Masuk Jumat Malam</a></h3>
-            </header>
-            <p>Lebih dari separuh kawasan RSUD sempat terendam. Tujuh puluh pasien dipindah. Yang belum beres: sumbatan di Sungai Gawe.</p>
-          </article>
-
-          <article class="news-card news-card--brief" data-channel="tracker">
-            <header>
-              <div class="news-meta">
-                <span class="news-tag">TRACKER</span>
-                <time datetime="2026-12-01T18:44+07:00">hari ini</time>
-              </div>
-              <h3><a class="card-link" href="/tracker/cabai-rawit-di-atas-hap-aduan-petani-kunir-talas/">Cabai Rawit Rp 64 Ribu, tapi Petani Justru Tanya Soal Kunir dan Talas</a></h3>
-            </header>
-            <p>Sepuluh komoditas di atas HET/HAP tanpa lonjakan harian, sementara aduan petani hari ini soal hasil kebun yang tak masuk papan pantau.</p>
-          </article>
+          <?php endforeach; ?>
         </div>
       </div>
 
@@ -252,69 +370,26 @@
           <button type="button" class="filter-pill" data-filter="pulse" data-channel="pulse" aria-pressed="false">Pulse</button>
           <button type="button" class="filter-pill" data-filter="tracker" data-channel="tracker" aria-pressed="false">Tracker</button>
         </div>
-        <span class="feed-count" aria-live="polite">4 berita</span>
+        <span class="feed-count" aria-live="polite"><?= count($posts) ?> berita</span>
       </div>
 
       <div class="news-feed-grid">
-        <article class="news-card news-card--feed" data-channel="radar" data-story-id="radar-20261201-agen-perlinsos" style="view-transition-name: radar-20261201-agen-perlinsos">
+        <?php foreach ($posts as $item): ?>
+        <article class="news-card news-card--feed" data-channel="<?= e($item['channel']) ?>" data-story-id="<?= e($item['id']) ?>" style="view-transition-name: <?= e($item['vt_name']) ?>">
           <header>
             <div class="news-meta">
-              <span class="news-tag">RADAR</span>
-              <time datetime="2026-12-01T17:55+07:00">1 Des 2026</time>
+              <span class="news-tag"><?= e($item['channel_upper']) ?></span>
+              <time datetime="<?= e($item['published_iso']) ?>"><?= e(format_short_date($item['published_iso'], $item['published_label'])) ?></time>
             </div>
-            <h3><a class="card-link" href="/radar/hampir-6-ribu-agen-perlinsos-banyumas-tidak-aktif/">Hampir 6 Ribu Agen Perlinsos di Banyumas Cuma &quot;Nama di Daftar&quot;: Gampang Daftar, Sepi Gerak?</a></h3>
+            <h3><a class="card-link" href="<?= e($item['url']) ?>"><?= e($item['title']) ?></a></h3>
           </header>
-          <p>Lebih dari 5.781 agen Perlindungan Sosial di Banyumas tercatat belum pernah membantu registrasi bansos warga.</p>
+          <p><?= e($item['summary']) ?></p>
           <footer>
-            <span>Banyumas</span>
-            <span>2 menit baca</span>
+            <span><?= e($item['location']) ?></span>
+            <span><?= e($item['read_time']) ?></span>
           </footer>
         </article>
-
-        <article class="news-card news-card--feed" data-channel="signal" data-story-id="signal-20261201-twork-4-telu" style="view-transition-name: signal-20261201-twork-4-telu">
-          <header>
-            <div class="news-meta">
-              <span class="news-tag">SIGNAL</span>
-              <time datetime="2026-12-01T18:40+07:00">1 Des 2026</time>
-            </div>
-            <h3><a class="card-link" href="/signal/job-fair-hybrid-twork-4-telkom-university-purwokerto/">Job Fair T*WORK 4 Tel-U Purwokerto Pakai Virtual Venue Avatar: Canggih, Tapi Ujian Aslinya di Serapan Kerja</a></h3>
-          </header>
-          <p>Telkom University Purwokerto menggelar Job Fair hybrid T*WORK 4 di Aula SMK Telkom sekaligus lewat virtual venue twork.id.</p>
-          <footer>
-            <span>Purwokerto Selatan</span>
-            <span>2 menit baca</span>
-          </footer>
-        </article>
-
-        <article class="news-card news-card--feed" data-channel="pulse" data-story-id="pulse-20261201-sungai-gawe" style="view-transition-name: pulse-20261201-sungai-gawe">
-          <header>
-            <div class="news-meta">
-              <span class="news-tag">PULSE</span>
-              <time datetime="2026-12-01T18:20+07:00">1 Des 2026</time>
-            </div>
-            <h3><a class="card-link" href="/pulse/rapat-rsud-belum-cukup-sungai-gawe-masih-sumbat/">RSUD Banyumas Baru Rapat Hari Ini, Padahal Airnya Masuk Jumat Malam</a></h3>
-          </header>
-          <p>Lebih dari separuh kawasan RSUD sempat terendam. Tujuh puluh pasien dipindah. Yang belum beres: sumbatan di Sungai Gawe.</p>
-          <footer>
-            <span>Kejawar</span>
-            <span>1 menit baca</span>
-          </footer>
-        </article>
-
-        <article class="news-card news-card--feed" data-channel="tracker" style="view-transition-name: tracker-20261201-harga-aduan">
-          <header>
-            <div class="news-meta">
-              <span class="news-tag">TRACKER</span>
-              <time datetime="2026-12-01T18:44+07:00">1 Des 2026</time>
-            </div>
-            <h3><a class="card-link" href="/tracker/cabai-rawit-di-atas-hap-aduan-petani-kunir-talas/">Cabai Rawit Rp 64 Ribu, tapi Petani Justru Tanya Soal Kunir dan Talas</a></h3>
-          </header>
-          <p>Papan harga SIGAOKMAS memasang 52 komoditas di 25 pasar; 10 di antaranya lewat pagu, nyaris tanpa lonjakan harian.</p>
-          <footer>
-            <span>Purwokerto</span>
-            <span>2 menit baca</span>
-          </footer>
-        </article>
+        <?php endforeach; ?>
       </div>
     </section>
 
@@ -408,6 +483,7 @@
     <a class="footer-top" href="#top">↑ Ke Atas</a>
     <span>LEONIDA EDITION</span>
   </footer>
-  <script src="/assets/main.js?v=24"></script>
+  <script id="puraikerto-stories" type="application/json"><?= json_encode($storiesMap, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
+  <script src="/assets/main.js?v=25"></script>
 </body>
 </html>

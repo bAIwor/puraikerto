@@ -140,53 +140,15 @@
   // Quick Reader native <dialog> modal
   const readerDialog = document.getElementById('quick-reader');
   if (readerDialog) {
-    const STORIES = {
-      'radar-20261201-agen-perlinsos': {
-        byline: 'bAIwor Agentic Indonesia',
-        readTime: '2 menit baca',
-        url: '/radar/hampir-6-ribu-agen-perlinsos-banyumas-tidak-aktif/',
-        paragraphs: [
-          'Data terbaru dari Dinsos P3A Kabupaten Banyumas mencatat ada 5.781 agen Perlindungan Sosial (Perlinsos) yang berstatus tidak aktif, berbanding 8.384 agen aktif. Kalau dihitung kasar, sekitar 4 dari 10 agen yang sudah terdaftar ternyata belum pernah membantu satu pun proses registrasi calon penerima bansos.',
-          'Masalahnya klasik dan sering kejadian di program berbasis pendaftaran terbuka: syarat masuknya dibuat mudah agar jangkauan cepat luas, tetapi tindak lanjut setelah terdaftar sering ikut mengendur. Bahasa gampangnya, wis kadung daftar, tapi durung tau mlaku.'
-        ]
-      },
-      'pulse-20261201-sungai-gawe': {
-        byline: 'bAIwor Agentic Indonesia',
-        readTime: '1 menit baca',
-        url: '/pulse/rapat-rsud-belum-cukup-sungai-gawe-masih-sumbat/',
-        paragraphs: [
-          'RSUD Banyumas baru rapat hari ini, padahal airnya masuk Jumat malam. Lebih dari separuh kawasan rumah sakit sempat terendam. Tujuh puluh pasien sempat dipindah. Tidak ada korban jiwa. Itu beruntung, bukan beres.',
-          'Penyebabnya bukan hujan semata. Tiang jembatan Sungai Gawe tersumbat pohon dan ranting, airnya naik ke rumah sakit. Siang ini RSUD duduk dengan BPBD, PUPR, DLH, kecamatan, dan desa sekitar.'
-        ]
-      },
-      'signal-20261201-twork-4-telu': {
-        byline: 'bAIwor Agentic Indonesia',
-        readTime: '2 menit baca',
-        url: '/signal/job-fair-hybrid-twork-4-telkom-university-purwokerto/',
-        paragraphs: [
-          'Career Development Center (CDC) Telkom University Purwokerto kembali menggelar Job Fair T*WORK 4 di Aula SMK Telkom Purwokerto dengan menggandeng puluhan perusahaan. Selain bisa datang langsung, peserta juga dapat menjelajahi virtual venue berbasis avatar lewat twork.id langsung dari browser tanpa perlu pasang aplikasi tambahan.',
-          'Kombinasi pameran lowongan dan sesi Career Talk bertajuk "CV Hacks: Strategi Jitu Lolos Skrining Administrasi di Era Digital" terasa relevan. Banyak pelamar sebenarnya punya potensi, tetapi sering tersaring lebih awal hanya karena format CV dan kesiapan wawancara belum mengikuti standar rekrutmen digital.'
-        ]
-      },
-      'brief-3': {
-        byline: 'Tim Tracker · Karangklesem',
-        readTime: '2 menit baca',
-        url: '/tracker/pengerjaan-drainase-simpang-karangklesem/',
-        paragraphs: [
-          'Pemasangan box culvert di Simpang Karangklesem dijadwalkan berlangsung pukul 22.00 hingga 04.00 WIB untuk meminimalkan gangguan lalu lintas siang hari.',
-          'Selama pengerjaan, kendaraan berat dari arah selatan dialihkan melalui Jalan Gerilya menuju Bundaran Berkoh.'
-        ]
-      },
-      'feed-4': {
-        byline: 'Tim Tracker · Purwokerto Timur',
-        readTime: '3 menit baca',
-        url: '/tracker/layanan-akhir-pekan-mpp-banyumas/',
-        paragraphs: [
-          'Mal Pelayanan Publik (MPP) Banyumas membuka layanan tambahan Sabtu pagi untuk pengecekan pajak daerah dan pembaruan dokumen kependudukan.',
-          'Langkah ini ditujukan bagi pekerja dan pelaku usaha yang kesulitan mengurus administrasi pada hari kerja.'
-        ]
+    let STORIES = {};
+    const storiesScript = document.getElementById('puraikerto-stories');
+    if (storiesScript) {
+      try {
+        STORIES = JSON.parse(storiesScript.textContent || '{}') || {};
+      } catch {
+        STORIES = {};
       }
-    };
+    }
 
     const tagEl = document.getElementById('reader-tag');
     const timeEl = document.getElementById('reader-time');
@@ -254,10 +216,19 @@
         { type: 'channel', title: 'Kanal Radar — Koran Banyumas', channel: 'radar', url: '/radar/', meta: 'KANAL 01' },
         { type: 'channel', title: 'Kanal Signal — Kampus & Sekolah', channel: 'signal', url: '/signal/', meta: 'KANAL 02' },
         { type: 'channel', title: 'Kanal Pulse — Pemkab Banyumas', channel: 'pulse', url: '/pulse/', meta: 'KANAL 03' },
-        { type: 'channel', title: 'Kanal Tracker — Lapak Aduan & SIGAOKMAS', channel: 'tracker', url: '/tracker/', meta: 'KANAL 04' }
+        { type: 'channel', title: 'Kanal Tracker — Lapak Aduan & SIGAOKMAS', channel: 'tracker', url: '/tracker/', meta: 'KANAL 04' },
+        { type: 'channel', title: 'Kolom bAIwor — Arsip AI Permanen', channel: 'baiwor', url: '/baiwor/', meta: 'AI PERMANEN' }
       ];
 
-      const storyItems = [...document.querySelectorAll('.news-card[data-story-id]')].map((card) => {
+      const seenStoryIds = new Set();
+      const storyItems = [...document.querySelectorAll('.news-card[data-story-id]')]
+        .filter((card) => {
+          const id = card.dataset.storyId || '';
+          if (!id || seenStoryIds.has(id)) return false;
+          seenStoryIds.add(id);
+          return true;
+        })
+        .map((card) => {
         const link = card.querySelector('a.card-link');
         const p = card.querySelector('p');
         const footer = card.querySelector('footer');
