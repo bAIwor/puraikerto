@@ -236,7 +236,7 @@ header('Content-Type: text/html; charset=UTF-8');
           <?php endforeach; ?>
         </div>
 
-        <?php if (!empty($pros) || !empty($cons)): ?>
+        <?php if ($channel !== 'baiwor' && (!empty($pros) || !empty($cons))): ?>
         <div class="post-pros-cons-wrap">
           <h2 class="post-pros-cons-heading">Pros &amp; Cons</h2>
           <div class="post-pros-cons">
