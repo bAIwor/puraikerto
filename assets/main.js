@@ -141,13 +141,22 @@
   const readerDialog = document.getElementById('quick-reader');
   if (readerDialog) {
     const STORIES = {
-      'lead-1': {
-        byline: 'Redaksi purAIkerto · Purwokerto',
-        readTime: '3 menit baca',
-        url: '/radar/revitalisasi-pedestrian-jalan-jenderal-soedirman/',
+      'radar-20261201-agen-perlinsos': {
+        byline: 'bAIwor Agentic Indonesia',
+        readTime: '2 menit baca',
+        url: '/radar/hampir-6-ribu-agen-perlinsos-banyumas-tidak-aktif/',
         paragraphs: [
-          'Dinas Pekerjaan Umum Banyumas menargetkan jalur pedestrian dan penerangan tematik di koridor Jalan Jenderal Soedirman rampung sebelum libur akhir tahun. Pekerjaan saat ini berfokus pada perapian batu andesit dan pemasangan lampu taman di sisi utara.',
-          'Untuk mengurangi kepadatan sore hari, sejumlah titik parkir badan jalan dialihkan ke kantong parkir baru di sekitar Jalan Masjid dan eks-area pertokoan. Petugas Dishub ditempatkan di tiga simpang utama selama masa penyesuaian.'
+          'Data terbaru dari Dinsos P3A Kabupaten Banyumas mencatat ada 5.781 agen Perlindungan Sosial (Perlinsos) yang berstatus tidak aktif, berbanding 8.384 agen aktif. Kalau dihitung kasar, sekitar 4 dari 10 agen yang sudah terdaftar ternyata belum pernah membantu satu pun proses registrasi calon penerima bansos.',
+          'Masalahnya klasik dan sering kejadian di program berbasis pendaftaran terbuka: syarat masuknya dibuat mudah agar jangkauan cepat luas, tetapi tindak lanjut setelah terdaftar sering ikut mengendur. Bahasa gampangnya, wis kadung daftar, tapi durung tau mlaku.'
+        ]
+      },
+      'pulse-20261201-sungai-gawe': {
+        byline: 'bAIwor Agentic Indonesia',
+        readTime: '1 menit baca',
+        url: '/pulse/rapat-rsud-belum-cukup-sungai-gawe-masih-sumbat/',
+        paragraphs: [
+          'RSUD Banyumas baru rapat hari ini, padahal airnya masuk Jumat malam. Lebih dari separuh kawasan rumah sakit sempat terendam. Tujuh puluh pasien sempat dipindah. Tidak ada korban jiwa. Itu beruntung, bukan beres.',
+          'Penyebabnya bukan hujan semata. Tiang jembatan Sungai Gawe tersumbat pohon dan ranting, airnya naik ke rumah sakit. Siang ini RSUD duduk dengan BPBD, PUPR, DLH, kecamatan, dan desa sekitar.'
         ]
       },
       'brief-1': {
@@ -159,15 +168,6 @@
           'Penumpang disarankan memanfaatkan fitur pemesanan resmi lebih awal karena beberapa rangkaian eksekutif hanya menyisakan kursi parsial.'
         ]
       },
-      'brief-2': {
-        byline: 'Tim Pulse · Purwokerto Selatan',
-        readTime: '2 menit baca',
-        url: '/pulse/pasar-malam-kreatif-taman-andhang-pangrenan/',
-        paragraphs: [
-          'Lebih dari 40 tenant kopi, kuliner malam, dan kriya lokal memadati kawasan Taman Andhang Pangrenan sejak pukul 17.00 WIB. Acara ini digelar kolaboratif oleh komunitas pelaku UMKM Banyumas.',
-          'Pengelola menyiapkan panggung akustik ringan di sisi timur taman dan area parkir tambahan untuk menghindari penumpukan di Jalan Gerilya.'
-        ]
-      },
       'brief-3': {
         byline: 'Tim Tracker · Karangklesem',
         readTime: '2 menit baca',
@@ -175,15 +175,6 @@
         paragraphs: [
           'Pemasangan box culvert di Simpang Karangklesem dijadwalkan berlangsung pukul 22.00 hingga 04.00 WIB untuk meminimalkan gangguan lalu lintas siang hari.',
           'Selama pengerjaan, kendaraan berat dari arah selatan dialihkan melalui Jalan Gerilya menuju Bundaran Berkoh.'
-        ]
-      },
-      'feed-1': {
-        byline: 'Tim Radar · Baturraden',
-        readTime: '2 menit baca',
-        url: '/radar/imbauan-bmkg-hujan-lebat-lereng-slamet/',
-        paragraphs: [
-          'BMKG memantau pertumbuhan awan konvektif di lereng selatan Gunung Slamet yang berpotensi memicu hujan lebat disertai hembusan angin hingga pukul 20.00 WIB.',
-          'Pengendara di jalur wisata Baturraden diminta mewaspadai jarak pandang terbatas dan potensi ranting patah.'
         ]
       },
       'feed-2': {
@@ -195,15 +186,6 @@
           'Pedagang memperkirakan pasokan bertahan stabil hingga awal pekan depan seiring lancarnya distribusi pagi.'
         ]
       },
-      'feed-3': {
-        byline: 'Tim Pulse · Alun-Alun Purwokerto',
-        readTime: '2 menit baca',
-        url: '/pulse/usulan-jalur-aman-pesepeda-alun-alun-purwokerto/',
-        paragraphs: [
-          'Ratusan pesepeda lintas komunitas mengusulkan marka jalur aman pagi hari pada pukul 05.30–07.30 WIB di lingkar Alun-Alun Purwokerto.',
-          'Usulan tersebut diharapkan memberi ruang nyaman bagi pesepeda tanpa mengganggu arus kendaraan warga yang berangkat kerja.'
-        ]
-      },
       'feed-4': {
         byline: 'Tim Tracker · Purwokerto Timur',
         readTime: '3 menit baca',
@@ -211,24 +193,6 @@
         paragraphs: [
           'Mal Pelayanan Publik (MPP) Banyumas membuka layanan tambahan Sabtu pagi untuk pengecekan pajak daerah dan pembaruan dokumen kependudukan.',
           'Langkah ini ditujukan bagi pekerja dan pelaku usaha yang kesulitan mengurus administrasi pada hari kerja.'
-        ]
-      },
-      'feed-5': {
-        byline: 'Tim Radar · Berkoh',
-        readTime: '2 menit baca',
-        url: '/radar/uji-coba-lampu-penyeberangan-pintar-rs-margono/',
-        paragraphs: [
-          'Dinas Perhubungan menguji coba lampu penyeberangan pintar di depan RSUD Prof. Dr. Margono Soekarjo dengan sensor suara untuk pejalan kaki.',
-          'Evaluasi durasi lampu hijau penyeberangan akan dilakukan selama dua pekan ke depan pada jam besuk.'
-        ]
-      },
-      'feed-6': {
-        byline: 'Tim Pulse · Grendeng',
-        readTime: '3 menit baca',
-        url: '/pulse/klinik-digital-umkm-unsoed-ump-banyumas/',
-        paragraphs: [
-          'Kolaborasi mahasiswa Unsoed dan UMP membuka klinik digital gratis bagi pelaku UMKM di Purwokerto Selatan dan Grendeng.',
-          'Materi pelatihan meliputi foto produk sederhana, pembukuan QRIS, serta pembaruan profil usaha di peta daring.'
         ]
       }
     };
