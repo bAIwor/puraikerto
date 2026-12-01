@@ -2477,6 +2477,114 @@ dialog[open]:where(:not([data-closing]))::backdrop {
   border-block-start: 1px solid color-mix(in oklab, var(--cream) 16%, transparent);
 }
 
+.post-source {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.95rem 1.1rem;
+  background: color-mix(in oklab, var(--ink) 72%, var(--ocean-night) 28%);
+  border: 1px solid color-mix(in oklab, var(--ch-color) 42%, transparent);
+  border-inline-start: 3px solid var(--ch-color);
+}
+
+.post-source-kicker {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ch-color);
+}
+
+.post-source-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  min-block-size: 28px;
+  padding-block: 0.15rem;
+  color: var(--cream);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.45;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  overflow-wrap: anywhere;
+}
+
+.post-source-link cite {
+  font-style: normal;
+}
+
+.post-source-link:hover {
+  color: var(--ch-color);
+}
+
+.post-source-link:focus-visible {
+  outline: 2px solid var(--vice-cyan);
+  outline-offset: 3px;
+}
+
+.post-source-arrow {
+  flex-shrink: 0;
+  color: var(--ch-color);
+}
+
+.post-agent-note {
+  display: grid;
+  gap: 0.55rem;
+  padding: 1rem 1.15rem;
+  background: color-mix(in oklab, var(--ch-color) 10%, var(--ink) 90%);
+  border: 1px solid color-mix(in oklab, var(--cream) 22%, transparent);
+}
+
+.post-agent-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.post-agent-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.55rem;
+  background: var(--ch-color);
+  color: var(--ink);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.post-agent-credit {
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--cream);
+}
+
+.post-agent-link {
+  display: inline-block;
+  min-block-size: 24px;
+  padding-block: 0.1rem;
+  color: var(--vice-cyan);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.post-agent-link:hover {
+  color: var(--cream);
+}
+
+.post-agent-link:focus-visible {
+  outline: 2px solid var(--vice-cyan);
+  outline-offset: 3px;
+}
+
+.post-agent-disclaimer {
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: color-mix(in oklab, var(--cream) 76%, transparent);
+  max-inline-size: 62ch;
+}
+
 .post-tags {
   display: flex;
   flex-wrap: wrap;
@@ -2632,6 +2740,8 @@ dialog[open]:where(:not([data-closing]))::backdrop {
   .search-input,
   .search-result-btn,
   .post-article,
+  .post-source,
+  .post-agent-note,
   .post-tag,
   .post-action-btn,
   .footer-top {
@@ -2649,6 +2759,7 @@ dialog[open]:where(:not([data-closing]))::backdrop {
   .news-tag,
   .brief-badge,
   .filter-pill[aria-pressed="true"],
+  .post-agent-badge,
   .reader-link {
     background: Highlight;
     color: HighlightText;

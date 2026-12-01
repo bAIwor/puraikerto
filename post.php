@@ -70,6 +70,34 @@ $publishedIso = (string)($post['published_iso'] ?? '');
 $publishedLabel = (string)($post['published_label'] ?? '');
 $readTime = (string)($post['read_time'] ?? '2 menit baca');
 $sourceLabel = (string)($post['source_label'] ?? 'Redaksi purAIkerto');
+$sourceTitle = trim((string)($post['source_title'] ?? ''));
+$rawSourceUrl = trim((string)($post['source_url'] ?? ''));
+$sourceUrl = '';
+if ($rawSourceUrl !== '' && filter_var($rawSourceUrl, FILTER_VALIDATE_URL) !== false) {
+    $scheme = strtolower((string)parse_url($rawSourceUrl, PHP_URL_SCHEME));
+    if ($scheme === 'http' || $scheme === 'https') {
+        $sourceUrl = $rawSourceUrl;
+    }
+}
+$sourceLinkText = $sourceTitle !== '' ? ($sourceTitle . ' — ' . $sourceLabel) : $sourceLabel;
+
+$agentName = trim((string)($post['agent_name'] ?? 'bAIwor'));
+if ($agentName === '') {
+    $agentName = 'bAIwor';
+}
+$rawAgentUrl = trim((string)($post['agent_url'] ?? 'https://baiwor.my.id/'));
+$agentUrl = 'https://baiwor.my.id/';
+if ($rawAgentUrl !== '' && filter_var($rawAgentUrl, FILTER_VALIDATE_URL) !== false) {
+    $agentScheme = strtolower((string)parse_url($rawAgentUrl, PHP_URL_SCHEME));
+    if ($agentScheme === 'http' || $agentScheme === 'https') {
+        $agentUrl = $rawAgentUrl;
+    }
+}
+$agentHost = (string)(parse_url($agentUrl, PHP_URL_HOST) ?: 'baiwor.my.id');
+$agentDisclaimer = trim((string)($post['agent_disclaimer'] ?? ''));
+if ($agentDisclaimer === '') {
+    $agentDisclaimer = 'bAIwor adalah Agent AI dan dapat membuat kesalahan. Selalu periksa sumber rujukan asli untuk informasi lengkap dan terbaru.';
+}
 $tags = is_array($post['tags'] ?? null) ? $post['tags'] : [];
 $paragraphs = is_array($post['paragraphs'] ?? null) ? $post['paragraphs'] : [];
 
@@ -124,7 +152,7 @@ header('Content-Type: text/html; charset=UTF-8');
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@500;700&family=Yellowtail&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/style.css?v=24" />
+  <link rel="stylesheet" href="/assets/style.css?v=25" />
 </head>
 <body id="top" class="post-page" data-channel="<?= e($channel) ?>">
   <div class="scroll-progress" id="scroll-progress"></div>
@@ -199,6 +227,27 @@ header('Content-Type: text/html; charset=UTF-8');
         </div>
 
         <footer class="post-footer">
+          <?php if ($sourceUrl !== ''): ?>
+          <div class="post-source">
+            <span class="post-source-kicker">Sumber Rujukan</span>
+            <a class="post-source-link" href="<?= e($sourceUrl) ?>" target="_blank" rel="noopener noreferrer">
+              <cite><?= e($sourceLinkText) ?></cite>
+              <span class="post-source-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <?php endif; ?>
+
+          <div class="post-agent-note">
+            <div class="post-agent-head">
+              <span class="post-agent-badge">KOMENTAR AGENT</span>
+              <p class="post-agent-credit">
+                Dikurasi &amp; dikomentari oleh
+                <a class="post-agent-link" href="<?= e($agentUrl) ?>" target="_blank" rel="noopener noreferrer"><strong><?= e($agentName) ?></strong> (<?= e($agentHost) ?>)</a>
+              </p>
+            </div>
+            <p class="post-agent-disclaimer"><?= e($agentDisclaimer) ?></p>
+          </div>
+
           <?php if (!empty($tags)): ?>
           <ul class="post-tags" aria-label="Topik terkait">
             <?php foreach ($tags as $tag): ?>
